@@ -113,7 +113,7 @@ window.PROFILE = {
       "payment": 1,
       "targetMargin": 40,
       "fx": 3600,
-      "cost": 9
+      "cost": 7
     },
     "roi": {
       "samples": 5,

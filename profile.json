@@ -35,7 +35,7 @@
   "decision": {
     "weights": { "margin": 25, "price": 12, "weight": 13, "returns": 15, "compliance": 20, "emotion": 15 },
     "emotionBase": { "陪伴型": 9, "悦己型": 8, "仪式感": 7, "社交货币": 8, "灵学寄托": 6 },
-    "pricing": { "shipping": 2.5, "commission": 5, "payment": 1, "targetMargin": 40, "fx": 3600, "cost": 9 },
+    "pricing": { "shipping": 2.5, "commission": 5, "payment": 1, "targetMargin": 40, "fx": 3600, "cost": 7 },
     "roi": { "samples": 5, "sampleCost": 12, "commission": 15, "gmv": 600 }
   },
   "intel": {

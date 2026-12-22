@@ -233,6 +233,78 @@ function renderScoreCard() {
   }).join('');
 }
 
+// ---------- ⭐ 首批上架作战卡（决策结论固化） ----------
+function renderLaunchCard() {
+  const box = $('#launchBody');
+  if (!box) return;
+  const sync = window.FEISHU_SYNC;
+  const rows = sync?.tables?.selection?.rows;
+  if (!rows || !rows.length) {
+    box.innerHTML = '<div class="sync-empty">未读到选品数据，请先同步飞书表格。</div>';
+    return;
+  }
+  const pr = DECISION_CFG.pricing || {};
+  const rate = (100 - (pr.commission ?? 5) - (pr.payment ?? 1) - (pr.targetMargin ?? 40)) / 100;
+  const ship = pr.shipping ?? 2.5, fx = pr.fx ?? 3600;
+  const scored = scoreSelection(rows);
+  const go = scored.filter(s => s.verdict.cls === 'go');       // 可上
+  const top = scored[0];
+
+  // 每款的建议售价（用该品真实进价，走保本反转定价公式）
+  const priced = go.map(s => {
+    const p = rate > 0 ? (s.cost + ship) / rate : 0;
+    const vnd = Math.round(p * fx / 1000) * 1000;
+    return { ...s, vnd };
+  });
+
+  const hero = top ? `
+    <div class="launch-hero">
+      <div class="launch-hero-tag">综合第一 · 建议首批主推</div>
+      <div class="launch-hero-name">${escHtml(top.name)}</div>
+      <div class="launch-hero-grid">
+        <div><span>综合评分</span><b>${top.total}</b><small>/100</small></div>
+        <div><span>建议售价</span><b>${escHtml(PROFILE?.site?.currencySymbol || '¤')}${(priced[0]?.vnd || 0).toLocaleString('en-US')}</b></div>
+        <div><span>单件进价</span><b>¥${top.cost}</b></div>
+        <div><span>情绪类型</span><b>${escHtml(top.emotion)}</b></div>
+      </div>
+    </div>` : '';
+
+  const tableRows = priced.map((p, i) => {
+    const raw = rows.find(r => r['品名'] === p.name) || {};
+    return `<tr>
+      <td class="lc-rank">${i === 0 ? '★' : String(i + 1).padStart(2, '0')}</td>
+      <td><b>${escHtml(p.name)}</b><br><small>${escHtml(p.emotion)} · ${escHtml(p.market)}</small></td>
+      <td class="lc-score">${p.total}</td>
+      <td class="lc-price">${escHtml(PROFILE?.site?.currencySymbol || '¤')}${p.vnd.toLocaleString('en-US')}</td>
+      <td><small>${escHtml(raw['1688关键词'] || '—')}</small></td>
+      <td>${String(raw['合规状态'] || '').includes('安全') ? '<span class="lc-ok">合规</span>' : '<span class="lc-warn">需核实IP</span>'}</td>
+    </tr>`;
+  }).join('');
+
+  const table = priced.length ? `
+    <div class="launch-table-wrap">
+      <table class="launch-table">
+        <thead><tr><th>#</th><th>品名 / 情绪 / 目标市场</th><th>评分</th><th>建议售价</th><th>1688 搜索关键词</th><th>合规</th></tr></thead>
+        <tbody>${tableRows}</tbody>
+      </table>
+    </div>` : '';
+
+  const steps = `
+    <div class="launch-steps">
+      <div class="launch-steps-title">照着做 · 4 步上架</div>
+      <ol>
+        <li><b>先验店</b>：确认越南店保证金到账、权限恢复，领取 90 天免佣（入驻 30 天内）——店没恢复，后面都白搭。</li>
+        <li><b>找货源</b>：拿上方关键词去 1688 搜，用提示词 #10「三问厂家」筛供应商（回头率≥30% / 好评≥99% / 48h 发货），先 5 件测款。</li>
+        <li><b>做素材上架</b>：用提示词 #3 标题、#4 五点、#5 主图，翻译官本地化后按上表售价上架 ${Math.max(priced.length, 3)} 款。</li>
+        <li><b>达人打底</b>：用提示词 #1 本地语言建联，寄样 5 人换挂车视频；按 ROI 测算，总 GMV ¥${DECISION_CFG.roi?.gmv ?? 600} 时净利为正，值得寄。</li>
+      </ol>
+      <div class="launch-foot">售价为保本反转定价参考（目标毛利 ${pr.targetMargin ?? 40}%），佣金/汇率以卖家后台为准。价格可回上方定价器现场调。</div>
+    </div>`;
+
+  box.innerHTML = hero + table + steps;
+  if ($('#launchMeta')) $('#launchMeta').textContent = `飞书选品库 ${scored.length} 款 · 自动算出 ${priced.length} 款可上架 · 实时定价`;
+}
+
 // ---------- ② 定价计算器 ----------
 function num(id) { const el = $(id); return el ? (parseFloat(el.value) || 0) : 0; }
 
@@ -370,6 +442,7 @@ function initDecision() {
   setVal('#rGmv', roi.gmvPerCreator);
 
   renderScoreCard();
+  renderLaunchCard();
   calcPricing();
   calcRoi();
   ['#pCost', '#pShip', '#pComm', '#pPay', '#pMargin', '#pFx'].forEach(id => {
