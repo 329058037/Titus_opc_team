@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨境指挥作战室 · Phase 4 驾驶舱</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">⚡</div>
+      <div class="brand-text">
+        <div class="brand-title">跨境指挥作战室</div>
+        <div class="brand-sub">COMMAND CENTER</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <a class="nav-item active" data-target="overview"><span class="ni">◈</span>总览仪表盘</a>
+      <a class="nav-item" data-target="assistant"><span class="ni">🤖</span>AI 指挥助手 <span class="nav-new">NEW</span></a>
+      <a class="nav-item" data-target="roles"><span class="ni">◉</span>6 个 AI 岗位</a>
+      <a class="nav-item" data-target="tables"><span class="ni">▦</span>飞书数据表</a>
+      <a class="nav-item" data-target="sync"><span class="ni">🔄</span>飞书数据快照</a>
+      <a class="nav-item" data-target="decision"><span class="ni">🎯</span>决策辅助</a>
+      <a class="nav-item" data-target="journey"><span class="ni">🧭</span>全链路向导 <span class="nav-new">NEW</span></a>
+      <a class="nav-item" data-target="board"><span class="ni">☑</span>今日作战看板</a>
+      <a class="nav-item" data-target="chapters"><span class="ni">▤</span>手册 17 章</a>
+      <a class="nav-item" data-target="roadmap"><span class="ni">⌁</span>迭代路线图</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="phase-badge">PHASE 4</div>
+      <div class="foot-note" id="footUpdated">更新于 —</div>
+    </div>
+  </aside>
+
+  <!-- 主内容 -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="crumb">作战室 / <span id="crumbCurrent">总览仪表盘</span></div>
+        <h1 id="pageTitle">总览仪表盘</h1>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost" id="handbookBtn" href="跨境电商AI通关攻略.html" target="_blank">📖 打开手册</a>
+        <a class="btn btn-primary" id="feishuBaseBtn" href="#" target="_blank">⚡ 指挥中枢</a>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ========== 总览 ========== -->
+      <section class="view active" id="view-overview">
+        <div class="hero">
+          <div class="hero-left">
+            <div class="hero-tag">CURRENT MISSION</div>
+            <h2>当前主线：TikTok Shop 越南站（VN）</h2>
+            <p>从"保证金恢复"到"能出单"——东南亚跨境全部为自运营 POP，无需切换模式。首批品类：治愈系毛绒包挂 + 香薰夜灯 + 星座水晶。</p>
+            <div class="hero-links">
+              <a class="btn btn-primary" id="heroWikiBtn" href="#" target="_blank">📘 作战总纲</a>
+              <a class="btn btn-ghost" data-goto="board">☑ 今日看板</a>
+            </div>
+          </div>
+          <div class="hero-right">
+            <div class="ring">
+              <div class="ring-inner"><span id="ringPct">25</span><small>% 架子</small></div>
+            </div>
+            <div class="ring-label">6 块架子已动</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="two-col">
+          <div class="panel">
+            <div class="panel-head"><h3>飞书体系 · 已搭建</h3><span class="panel-sub">4 篇 Wiki + 6 张表</span></div>
+            <div id="feishuSummary"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>当前优先级 · 三件事</h3><span class="panel-sub">今日必做</span></div>
+            <div id="priorityList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== AI 指挥助手 ========== -->
+      <section class="view" id="view-assistant">
+        <div class="section-intro">
+          <h2>🤖 AI 指挥助手</h2>
+          <p>选一个场景 → 改提示词里的【内容】 → 点生成。结果可复制、可存入素材库。Key 只存在你浏览器，不进代码、不上传。</p>
+        </div>
+
+        <!-- 模型配置条 -->
+        <div class="config-bar" id="configBar">
+          <div class="config-head" id="configHead">
+            <span class="config-dot" id="configDot"></span>
+            <b>模型配置</b>
+            <span class="config-status" id="configStatus">未配置 Key</span>
+            <span class="config-toggle" id="configToggle">展开设置 ▾</span>
+          </div>
+          <div class="config-body" id="configBody">
+            <div class="provider-switch">
+              <button class="prov-btn" data-provider="bailian">阿里云百炼（推荐·有免费额度）</button>
+              <button class="prov-btn active" data-provider="deepseek">DeepSeek（已验证·极便宜）</button>
+            </div>
+            <div class="config-fields">
+              <label>API Key<input type="password" id="cfgKey" placeholder="sk-..." autocomplete="off"></label>
+              <label>模型名<input type="text" id="cfgModel" value="deepseek-flash"></label>
+              <label>接口地址<input type="text" id="cfgUrl" value="https://api.deepseek.com"></label>
+            </div>
+            <div class="config-actions">
+              <button class="btn btn-primary btn-sm" id="saveConfig">保存配置</button>
+              <button class="btn btn-ghost btn-sm" id="clearConfig">清除 Key</button>
+              <a class="config-help" href="SETUP.md" target="_blank">📖 怎么申请 Key？</a>
+            </div>
+            <div class="config-note">切换厂商会自动填入对应的模型名和接口地址。Key 保存在本机浏览器，清除浏览器数据会丢失，请自行备份。</div>
+          </div>
+        </div>
+
+        <div class="assistant-layout">
+          <!-- 左：场景选择 -->
+          <div class="scenes-panel">
+            <div class="panel-head"><h3>选择场景</h3><span class="panel-sub">16 组 · 按岗位分组</span></div>
+            <div class="scene-list" id="sceneList"></div>
+          </div>
+          <!-- 右：编辑与结果 -->
+          <div class="work-panel">
+            <div class="work-block">
+              <div class="work-head">
+                <h3 id="promptTitle">提示词</h3>
+                <span class="prompt-meta" id="promptMeta"></span>
+              </div>
+              <textarea id="promptEditor" spellcheck="false" placeholder="选中左侧场景后，提示词会载入这里。直接修改【】里的内容即可。"></textarea>
+              <div class="work-actions">
+                <button class="btn btn-primary" id="runBtn">⚡ 生成结果</button>
+                <span class="token-hint" id="tokenHint">改【】里的内容 → 点生成</span>
+              </div>
+            </div>
+            <div class="result-block">
+              <div class="work-head">
+                <h3>生成结果</h3>
+                <div class="result-actions">
+                  <button class="btn btn-ghost btn-sm" id="copyBtn">复制</button>
+                  <button class="btn btn-ghost btn-sm" id="saveAssetBtn">存入素材库</button>
+                </div>
+              </div>
+              <div class="result-box" id="resultBox"><span class="result-empty">结果会显示在这里…</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 本地素材库 -->
+        <div class="asset-panel">
+          <div class="panel-head"><h3>本地素材库</h3><span class="panel-sub" id="assetCount">0 条</span></div>
+          <div id="assetList"><div class="asset-empty">生成结果后点"存入素材库"，会保存在这里。</div></div>
+        </div>
+      </section>
+
+      <!-- ========== 6 岗位 ========== -->
+      <section class="view" id="view-roles">
+        <div class="section-intro">
+          <h2>6 个 AI 岗位 · 虚拟团队</h2>
+          <p>你只做三件事：下指令、审方案、做决策。重复劳动交给 AI。点卡片查看岗位说明（Phase 1 将接入对话式调用）。</p>
+        </div>
+        <div class="role-grid" id="roleGrid"></div>
+        <div class="flow-bar">
+          <span>协作链：</span>
+          <span class="flow-node">情报官</span>→<span class="flow-node">选品官</span>→<span class="flow-node">内容/翻译</span>→<span class="flow-node">上架</span>→<span class="flow-node">客服官</span>→<span class="flow-node">数据官</span>→<span class="flow-node">复盘</span>
+        </div>
+      </section>
+
+      <!-- ========== 飞书数据表 ========== -->
+      <section class="view" id="view-tables">
+        <div class="section-intro">
+          <h2>飞书「指挥中枢」· 6 张数据表</h2>
+          <p>动态数据都在飞书多维表格里。Phase 0 先看清结构，Phase 2 会把数据自动同步到本驾驶舱。</p>
+        </div>
+        <div class="table-grid" id="tableGrid"></div>
+      </section>
+
+      <!-- ========== 飞书实时数据（Phase 2） ========== -->
+      <section class="view" id="view-sync">
+        <div class="section-intro">
+          <h2>🔄 飞书数据快照 · 单向同步</h2>
+          <p>这是飞书「指挥中枢」6 张表在<b>上次同步时刻</b>的快照，不是实时直连。想更新，在项目目录跑一次同步脚本即可（见下方步骤），不用手动抄表。<b>看板勾选与向导进度仍在浏览器本机，同步不会覆盖它们。</b></p>
+        </div>
+        <div class="sync-status-bar" id="syncStatusBar"></div>
+        <div class="sync-layout">
+          <div class="sync-tabs" id="syncTabs"></div>
+          <div class="sync-table-wrap" id="syncTable"></div>
+        </div>
+        <div class="sync-howto">
+          <div class="panel-head"><h3>如何刷新数据</h3><span class="panel-sub">飞书 → 驾驶舱 单向同步</span></div>
+          <ol>
+            <li>确认飞书授权有效：<code>lark-cli auth status</code> 里 <b>user</b> 为 ready。</li>
+            <li>在本项目目录执行：<code>python3 scripts/sync_feishu.py</code></li>
+            <li>刷新本页面（Cmd/Ctrl + R），新数据即显示。</li>
+          </ol>
+          <p class="sync-note">⚠ 这是单向同步：驾驶舱里的勾选状态仍存本机，不会写回飞书。反向写回留待后续迭代。</p>
+        </div>
+      </section>
+
+      <!-- ========== 决策辅助（Phase 3） ========== -->
+      <section class="view" id="view-decision">
+        <div class="section-intro">
+          <h2>🎯 决策辅助 · 看得准</h2>
+          <p>把"感觉这个能卖"变成"数据说它该上"。评分卡自动读过飞书选品库，定价器和 ROI 图表可现场调参数试算——改数字即时出结果。</p>
+        </div>
+
+        <!-- ① 选品评分卡 -->
+        <div class="panel decision-panel">
+          <div class="panel-head">
+            <h3>① 选品评分卡</h3>
+            <span class="panel-sub" id="scoreMeta">读取飞书选品库 · 6 维加权</span>
+          </div>
+          <div class="score-weights" id="scoreWeights"></div>
+          <div class="score-list" id="scoreList"></div>
+          <div class="score-note">评分 = 毛利率25 + 进货价12 + 轻量13 + 退货15 + 合规20 + 情绪15。&lt;60 淘汰 · 60-75 观察 · &gt;75 可上。仅为决策辅助，最终以实盘为准。</div>
+        </div>
+
+        <!-- ② 定价计算器 + ③ 达人 ROI -->
+        <div class="two-col decision-two">
+          <div class="panel">
+            <div class="panel-head"><h3>② 定价计算器</h3><span class="panel-sub">越南站 · 自运营 POP</span></div>
+            <div class="calc-form" id="pricingForm">
+              <label>进货价(元)<input type="number" id="pCost" value="9" step="0.5"></label>
+              <label>头程物流(元)<input type="number" id="pShip" value="2.5" step="0.5"></label>
+              <label>平台佣金(%)<input type="number" id="pComm" value="5" step="0.5"></label>
+              <label>支付手续费(%)<input type="number" id="pPay" value="1" step="0.5"></label>
+              <label>目标毛利率(%)<input type="number" id="pMargin" value="40" step="1"></label>
+              <label>汇率(1元=VND)<input type="number" id="pFx" value="3600" step="100"></label>
+            </div>
+            <div class="calc-result" id="pricingResult"></div>
+            <div class="calc-note">⚠ 佣金率、汇率为参考值，实际以 TikTok 卖家后台与实时汇率为准。</div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>③ 达人 ROI 测算</h3><span class="panel-sub">寄样换内容 · 值不值</span></div>
+            <div class="calc-form" id="roiForm">
+              <label>寄样数(件)<input type="number" id="rSamples" value="5" step="1"></label>
+              <label>单件寄样成本(元)<input type="number" id="rSampleCost" value="12" step="1"></label>
+              <label>达人佣金(%)<input type="number" id="rComm" value="15" step="1"></label>
+              <label>达人预估总GMV(元)<input type="number" id="rGmv" value="600" step="50"></label>
+            </div>
+            <div class="calc-result" id="roiResult"></div>
+            <div class="roi-chart-wrap"><div class="roi-chart-title">盈亏平衡：不同 GMV 下的净利</div><div id="roiChart"></div></div>
+            <div class="calc-note">口径：寄样数为固定投入，GMV 为这批达人带来的总成交。ROI = 净利 ÷ 寄样总投入。⚠ GMV 是预估不是承诺，仅作是否寄样的参考。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 全链路向导（Phase 4） ========== -->
+      <section class="view" id="view-journey">
+        <div class="section-intro">
+          <h2>🧭 全链路向导 · 从零到一照着点</h2>
+          <p>7 个阶段把跨境电商全链路拆成可勾选的小动作。一步一步做，进度自动存在本机——你在指挥，AI 岗位在干活。</p>
+        </div>
+
+        <div class="journey-progress">
+          <div class="jp-top"><span>全链路进度</span><b id="jpPct">0%</b></div>
+          <div class="jp-bar"><i id="jpFill"></i></div>
+          <div class="jp-sub" id="jpSub">已完成 0 / 0 项动作 · 0 / 7 阶段通关</div>
+        </div>
+
+        <div class="journey-layout">
+          <!-- 左：步骤导航 -->
+          <div class="journey-steps" id="journeySteps"></div>
+          <!-- 右：当前步骤详情 -->
+          <div class="journey-detail" id="journeyDetail"></div>
+        </div>
+
+        <div class="journey-foot">
+          <button class="btn btn-ghost btn-sm" id="journeyPrev">← 上一步</button>
+          <span class="journey-hint">勾选完成 → 自动进入下一步</span>
+          <button class="btn btn-primary btn-sm" id="journeyNext">下一步 →</button>
+        </div>
+      </section>
+
+      <!-- ========== 今日看板 ========== -->
+      <section class="view" id="view-board">
+        <div class="section-intro">
+          <h2>今日作战看板</h2>
+          <p>早上下指令、晚上照实复盘。勾选状态暂存在本机（localStorage），Phase 2 将同步飞书。</p>
+        </div>
+        <div class="board-wrap">
+          <div class="board-toolbar">
+            <span class="board-date" id="boardDate"></span>
+            <button class="btn btn-ghost btn-sm" id="resetBoard">↺ 重置勾选</button>
+          </div>
+          <div id="boardList"></div>
+        </div>
+      </section>
+
+      <!-- ========== 手册 17 章 ========== -->
+      <section class="view" id="view-chapters">
+        <div class="section-intro">
+          <h2>通关手册 · 17 章</h2>
+          <p>纸面蓝图在这里。点任意章节跳转到手册对应锚点（另一个标签页打开）。</p>
+        </div>
+        <div class="chapter-grid" id="chapterGrid"></div>
+      </section>
+
+      <!-- ========== 路线图 ========== -->
+      <section class="view" id="view-roadmap">
+        <div class="section-intro">
+          <h2>五期迭代路线图</h2>
+          <p>每期都交付一个"今天就能用"的东西，不憋大招。当前在 Phase 4（全链路向导）——五期路线已全部落地。</p>
+        </div>
+        <div class="phase-list" id="phaseList"></div>
+        <div class="caveat">
+          <h3>⚠ 三个必须提前知道的坑</h3>
+          <ol>
+            <li><b>AI 不是完全免费</b>：Phase 1 接大模型要 API Key，有成本，但用量极小（每月几块到十几块）。</li>
+            <li><b>TikTok 官方数据接口难申请</b>：Phase 2 先手动录入/ERP 导出，等有权限再接，这是授权问题不是技术问题。</li>
+            <li><b>别让"做平台"吞掉"做业务"</b>：每期都绑一个业务动作，Phase 0 绑"上架首款"。</li>
+          </ol>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script src="profile.js"></script>
+<script src="data.js"></script>
+<script src="data/feishu-sync.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

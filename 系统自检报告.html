@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨境指挥作战室 · 系统自检报告</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d38;--panel2:#1a2547;--line:#243158;--text:#e8edff;--muted:#8c9ac4;--blue:#4f8cff;--green:#3ecf8e;--purple:#a670ff;--cyan:#3ecfd6;--amber:#ffb84d;--red:#ff5c6c}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;background-image:radial-gradient(circle at 80% 0%,rgba(79,140,255,.08),transparent 40%)}
+.wrap{max-width:960px;margin:0 auto;padding:40px 28px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:32px}
+.tag{display:inline-block;font-size:11px;color:var(--cyan);border:1px solid var(--cyan);padding:2px 10px;border-radius:12px;letter-spacing:1px}
+h1{font-size:28px;margin:14px 0 8px}
+.sub{color:var(--muted);font-size:13px}
+h2{font-size:19px;margin:38px 0 14px;padding-left:12px;border-left:3px solid var(--blue)}
+h3{font-size:15px;margin:22px 0 10px;color:var(--cyan)}
+p{margin:10px 0;font-size:14px}
+.lead{background:linear-gradient(135deg,rgba(79,140,255,.14),rgba(166,112,255,.08));border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:20px 0}
+.lead b{color:var(--green)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--muted);font-weight:600}
+td code,.inline-code{background:var(--panel2);padding:1px 6px;border-radius:4px;color:var(--cyan);font-size:12px}
+.ok{color:var(--green);font-weight:600}.warn{color:var(--amber);font-weight:600}.bad{color:var(--red);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.card.g{border-left:3px solid var(--green)}.card.a{border-left:3px solid var(--amber)}.card.r{border-left:3px solid var(--red)}.card.p{border-left:3px solid var(--purple)}
+.card h4{font-size:14px;margin-bottom:8px}
+.card p{font-size:13px;color:var(--muted)}
+ul,ol{margin:10px 0 10px 22px;font-size:13.5px}
+li{margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.layer{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.layer .badge{flex-shrink:0;width:74px;text-align:center;font-size:11px;padding:4px 0;border-radius:8px;font-weight:700}
+.badge.u{background:rgba(79,140,255,.16);color:var(--blue)}
+.badge.c{background:rgba(166,112,255,.16);color:var(--purple)}
+.phase{display:flex;gap:14px;margin:14px 0}
+.phase .num{flex-shrink:0;width:34px;height:34px;border-radius:9px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--cyan)}
+.phase .body{flex:1}
+.phase .body b{font-size:14px}
+.phase .body p{font-size:12.5px;margin:4px 0}
+.foot{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag">SYSTEM AUDIT · 2026-12-22</span>
+  <h1>跨境指挥作战室 · 系统自检报告</h1>
+  <div class="sub">审视平台合理性 · 模块交互关系 · 数据流转 · 通用/定制分层 · 随时随地访问方案</div>
+</header>
+
+<div class="lead">
+  <b>一句话结论：</b>这套系统的<b>导航与交互层是健康的</b>（10 个视图、模块跳转无死角），但它目前是一台<b>「单机工作台」</b>而不是<b>「在线系统」</b>——数据活在你这台设备的浏览器里，飞书同步靠手动跑脚本，AI Key 每台设备都要重填。要"随时随地登录"，本质是把「本机存储 + 本地文件 + 手动同步」搬到云端并加一层身份。
+</div>
+
+<h2>一、平台合理性自检</h2>
+<table>
+<tr><th>维度</th><th>现状</th><th>评价</th></tr>
+<tr><td>模块完整性</td><td>10 视图覆盖：总览/AI助手/6岗位/飞书表/实时数据/决策/向导/看板/手册/路线图</td><td class="ok">✓ 健全</td></tr>
+<tr><td>交互关系</td><td>总览→看板、向导→评分卡/定价器/提示词/看板/情报、手册→外部锚点，全部打通</td><td class="ok">✓ 无死角</td></tr>
+<tr><td>数据驱动程度</td><td>10 视图中仅 2 个读飞书真实数据（实时表、评分卡），其余 8 个是静态快照或本机状态</td><td class="warn">△ 偏薄</td></tr>
+<tr><td>小白可用性</td><td>界面照点即可；但同步需装 CLI+授权+跑脚本，AI 需申请 Key，手册在上级目录会断链</td><td class="warn">△ 有门槛</td></tr>
+<tr><td>通用/定制</td><td>框架通用、内容定制，但两者混在 data.js，未做分层，换场景需改代码</td><td class="warn">△ 待分层</td></tr>
+<tr><td>跨设备访问</td><td>本地 HTML 双击打开，状态存本机，无法随时随地访问</td><td class="bad">✕ 未满足</td></tr>
+</table>
+
+<h2>二、模块交互与数据流转</h2>
+<p><b>三条数据链路：</b></p>
+<div class="grid2">
+<div class="card g"><h4>A · 飞书数据进来（人工触发）</h4><p>飞书 6 表 →（手动跑 <span class="inline-code">sync_feishu.py</span> + CLI 授权）→ 本地 <span class="inline-code">feishu-sync.js/json</span> → 只有「实时数据」和「评分卡」消费。<br><span class="bad">断点：</span>需装 CLI + 授权 + 手动触发；新增数据不会自动流入其它视图。</p></div>
+<div class="card r"><h4>B · 用户操作存本机（换设备就断）</h4><p>看板勾选、向导 33 项进度、AI Key、素材库共 4 组状态，全存浏览器本机。<br><span class="bad">断点：</span>手机/公司/家里各存各的，不互通、不备份、清缓存即丢。</p></div>
+<div class="card a"><h4>C · AI 生成（直连，Key 跟设备走）</h4><p>浏览器直连 DeepSeek/百炼 → 结果存本机素材库。<br><span class="bad">断点：</span>每台设备要重填 Key；生成内容不回流飞书，孤岛一段。</p></div>
+<div class="card p"><h4>导航层（健康）</h4><p>视图间跳转链路完整，向导能一键带参数跳到 AI 场景并自动载入提示词。这部分是全系统最扎实的地基，上云后可原样保留。</p></div>
+</div>
+
+<h2>三、通用层 vs 定制层（关键设计）</h2>
+<p>你的要求是对的：平台要<b>小白直接能用（通用）</b>，同时<b>支持定制化版本</b>。现状是两者混在一起。建议按下面拆开——这是上云前必须先做的结构改造：</p>
+<div class="grid2">
+<div class="card g">
+<h4>🟦 通用层（Engine · 一次开发，所有场景复用）</h4>
+<ul>
+<li>驾驶舱外壳：10 视图框架、导航、主题</li>
+<li>6 个 AI 岗位 + 16 组提示词模板引擎</li>
+<li>评分模型（6 维加权算法，权重可调）</li>
+<li>定价计算器、达人 ROI 图表（参数化）</li>
+<li>7 步向导的<b>流程骨架</b>（阶段/勾选/进度）</li>
+<li>同步器（对接飞书表的通用字段映射）</li>
+</ul>
+</div>
+<div class="card p">
+<h4>🟪 定制层（Profile · 一份配置，换场景不用改代码）</h4>
+<ul>
+<li>站点参数：TikTok Shop 越南站 VN、币种 VND、汇率 3600</li>
+<li>费率参数：佣金 5%、支付 1%、目标毛利 40%</li>
+<li>业务内容：5 款选品、SOP 7 条具体文案、手册 17 章</li>
+<li>身份配置：飞书 Base token、AI 厂商与模型</li>
+<li>情报源：官方④群</li>
+</ul>
+<p class="warn">改造方向：把这些抽成 <span class="inline-code">profile.json</span>，启动时加载。换平台/换站点只换配置，不动代码。</p>
+</div>
+</div>
+
+<h2>四、发现的问题清单（按优先级）</h2>
+<table>
+<tr><th>#</th><th>问题</th><th>影响</th><th>优先级</th></tr>
+<tr><td>1</td><td>状态存本机，无法跨设备</td><td>随时随地访问的根本障碍</td><td class="bad">P0</td></tr>
+<tr><td>2</td><td>飞书同步需手动跑脚本</td><td>数据新鲜度靠人，小白做不到</td><td class="bad">P0</td></tr>
+<tr><td>3</td><td>"飞书实时数据"实为快照</td><td>命名误导，用户以为实时</td><td class="warn">P1</td></tr>
+<tr><td>4</td><td>手册在上级目录</td><td>部署后链接断</td><td class="warn">P1</td></tr>
+<tr><td>5</td><td>通用/定制未分层</td><td>换场景要改代码，不能给小白复用</td><td class="warn">P1</td></tr>
+<tr><td>6</td><td>AI Key 每台设备重填</td><td>多设备体验割裂，且有泄露风险</td><td class="warn">P2</td></tr>
+<tr><td>7</td><td>8/10 视图不吃飞书数据</td><td>"数据中枢"名不副实</td><td class="warn">P2</td></tr>
+</table>
+
+<h2>五、"随时随地登录"方案</h2>
+<p>先纠正一个说法：这套系统现在<b>没有"登录"这个概念</b>——它是个本地文件。所以"随时随地登录"要分两层解决：<b>① 能访问</b>（部署上云）＋<b>② 带着我的数据</b>（状态上云 + 身份）。三个档位，按投入递增：</p>
+
+<div class="phase"><div class="num">1</div><div class="body"><b>档位一 · GitHub Pages（今天就能做，零成本）</b>
+<p>把项目推 GitHub，开 Pages，得到一个网址，手机/公司/家里都能打开。</p>
+<ul>
+<li><span class="ok">解决：</span>访问问题 —— 一个链接到处打开</li>
+<li><span class="bad">未解决：</span>状态仍在本机（A 设备勾的进度 B 设备看不到）、飞书数据需本地跑脚本后手动提交更新、AI Key 每台重填</li>
+<li><span class="warn">前置：</span>手册 HTML 要移进仓库修链接；需连接 GitHub 或你本地 push</li>
+</ul></div></div>
+
+<div class="phase"><div class="num">2</div><div class="body"><b>档位二 · 静态托管 + 云端状态（推荐，低成本）</b>
+<p>页面仍静态托管（GitHub Pages / Cloudflare Pages），但把 4 组本机状态搬到免费云存储（如 Supabase 免费层），用 device ID 或简单口令区分"我的数据"。</p>
+<ul>
+<li><span class="ok">解决：</span>进度/勾选/素材跨设备同步，清缓存不丢</li>
+<li><span class="ok">做法：</span>把 <span class="inline-code">localStorage</span> 读写换成一层云存储适配器（本地优先、云端兜底）</li>
+<li><span class="warn">注意：</span>AI Key 仍建议留本机，或走服务端代理</li>
+</ul></div></div>
+
+<div class="phase"><div class="num">3</div><div class="body"><b>档位三 · 完整在线系统（真·登录，需后端）</b>
+<p>加账号体系（手机号/邮箱登录）、服务端保管 Key、定时任务自动同步飞书、数据库存业务数据。这才叫"平台"。</p>
+<ul>
+<li><span class="ok">解决：</span>真登录、多人协作、飞书自动同步、AI 服务端代理（Key 不落地）</li>
+<li><span class="bad">代价：</span>需要云主机/后端开发/运维，是有成本与工作量的工程</li>
+<li><span class="warn">建议：</span>业务跑通、验证有价值后再上，别让"做平台"吞掉"做业务"</li>
+</ul></div></div>
+
+<div class="card p">
+<h4>我的建议：先做"分层改造 + 档位一"，再决定是否上档位二/三</h4>
+<p>顺序应该是：<b>① 抽 profile.json 分离通用/定制</b> → <b>② 修手册断链</b> → <b>③ 推 GitHub Pages 拿到在线链接</b>。这一步做完，你已经能"随时随地打开系统"了。至于状态跨设备和自动同步，先观察真实使用频率——如果只是你自己一台主力设备用，档位一够用；如果确实多设备来回切，再投入档位二。</p>
+</div>
+
+<h2>六、自检后的下一步清单</h2>
+<ol>
+<li><b>结构改造（P1）：</b>把定制内容抽成 <span class="inline-code">profile.json</span>，通用引擎读配置 —— 这一步同时满足"通用 + 定制化"。</li>
+<li><b>修断链（P1）：</b>手册 HTML 移入仓库，改 <span class="inline-code">SITE.handbook</span> 为相对路径。</li>
+<li><b>正名（P1）：</b>"飞书实时数据"改为"飞书数据快照（同步于 XX）"，避免误导。</li>
+<li><b>上云（P0）：</b>推 GitHub + 开 Pages，拿到随时随地可访问的链接。</li>
+<li><b>按需（P2）：</b>多设备使用时，再上云端状态存储。</li>
+</ol>
+
+<div class="foot">维护者：指挥官 · 生成于 2026-12-22 · 本报告基于对 index.html / app.js / data.js / sync_feishu.py 的代码级审计</div>
+</div>
+</body>
+</html>

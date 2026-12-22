@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨境电商 AI 极速通关手册 · 以阿里巴巴为基座（小白保姆级）</title>
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#111823; --card:#161d2a; --card2:#1b2433;
+    --line:#26314a; --txt:#e8eef7; --sub:#9fb0c8; --muted:#7086a5;
+    --orange:#ff8a3d; --orange2:#ff6b2c; --blue:#4ea8ff; --green:#37d39b;
+    --purple:#a98bff; --yellow:#ffd166; --red:#ff6b7a;
+    --shadow:0 10px 40px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  /* progress bar */
+  #prog{position:fixed;top:0;left:0;height:3px;width:0;
+    background:linear-gradient(90deg,var(--orange2),var(--orange),var(--yellow));z-index:99;transition:width .1s}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:
+    radial-gradient(900px 400px at 80% -10%,rgba(255,138,61,.18),transparent 60%),
+    radial-gradient(700px 400px at 10% 10%,rgba(78,168,255,.14),transparent 60%),
+    linear-gradient(160deg,#0f1622,#0b1018);
+    border-bottom:1px solid var(--line);padding:64px 0 52px}
+  .hero:after{content:"";position:absolute;inset:0;opacity:.25;
+    background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+    background-size:46px 46px;mask-image:linear-gradient(to bottom,#000,transparent)}
+  .hero .wrap{position:relative;z-index:2}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.5px;
+    background:rgba(255,138,61,.12);border:1px solid rgba(255,138,61,.35);color:var(--orange);
+    padding:7px 14px;border-radius:100px;margin-bottom:22px}
+  .badge .dot{width:7px;height:7px;background:var(--orange);border-radius:50%;box-shadow:0 0 0 4px rgba(255,138,61,.15)}
+  h1{font-size:clamp(28px,5vw,46px);line-height:1.25;font-weight:800;letter-spacing:-.5px}
+  h1 .g{background:linear-gradient(90deg,var(--orange),var(--yellow));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:var(--sub);font-size:16px;max-width:760px;margin:18px 0 26px}
+  .hero p.lead b{color:var(--txt)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+  .kpi{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+  .kpi .n{font-size:26px;font-weight:800;color:#fff;line-height:1.1}
+  .kpi .n em{font-style:normal;font-size:14px;color:var(--orange)}
+  .kpi .l{font-size:12.5px;color:var(--muted);margin-top:7px}
+
+  /* nav */
+  .toc{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.9);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line)}
+  .toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:11px 22px;scrollbar-width:none}
+  .toc .wrap::-webkit-scrollbar{display:none}
+  .toc a{font-size:13px;color:var(--sub);white-space:nowrap;padding:6px 12px;border-radius:8px;transition:.2s}
+  .toc a:hover,.toc a.on{background:rgba(255,138,61,.12);color:var(--orange)}
+
+  /* sections */
+  main{padding:10px 0 60px}
+  section{padding:52px 0 8px;scroll-margin-top:56px}
+  .sec-h{display:flex;align-items:flex-start;gap:14px;margin-bottom:26px}
+  .sec-no{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+    font-weight:800;font-size:15px;color:#0d1117;background:linear-gradient(135deg,var(--orange),var(--yellow))}
+  .sec-h h2{font-size:25px;font-weight:800;letter-spacing:-.3px;line-height:1.35}
+  .sec-h .desc{color:var(--muted);font-size:13.5px;margin-top:4px}
+  h3{font-size:18px;font-weight:700;margin:34px 0 14px;padding-left:12px;border-left:3px solid var(--orange)}
+  p{margin:12px 0;color:#d5dfec}
+  .muted{color:var(--muted)}
+  strong{color:#fff}
+  .hl{color:var(--orange);font-weight:700}
+  .hl-b{color:var(--blue);font-weight:700}
+  .hl-g{color:var(--green);font-weight:700}
+
+  /* cards & grids */
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .card h4{font-size:16px;margin-bottom:10px;display:flex;align-items:center;gap:9px}
+  .card p{font-size:14px;color:var(--sub);margin:8px 0}
+  .tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:6px;font-weight:700}
+  .t-o{background:rgba(255,138,61,.15);color:var(--orange)}
+  .t-b{background:rgba(78,168,255,.15);color:var(--blue)}
+  .t-g{background:rgba(55,211,155,.15);color:var(--green)}
+  .t-p{background:rgba(169,139,255,.15);color:var(--purple)}
+  .t-y{background:rgba(255,209,102,.15);color:var(--yellow)}
+  .t-r{background:rgba(255,107,122,.15);color:var(--red)}
+
+  /* callouts */
+  .note{border-radius:14px;padding:18px 20px;margin:20px 0;font-size:14px;border:1px solid var(--line);background:var(--card)}
+  .note .ttl{font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:8px;font-size:15px}
+  .note.tip{border-color:rgba(55,211,155,.35);background:rgba(55,211,155,.06)}
+  .note.tip .ttl{color:var(--green)}
+  .note.warn{border-color:rgba(255,209,102,.35);background:rgba(255,209,102,.06)}
+  .note.warn .ttl{color:var(--yellow)}
+  .note.danger{border-color:rgba(255,107,122,.35);background:rgba(255,107,122,.06)}
+  .note.danger .ttl{color:var(--red)}
+  .note.info{border-color:rgba(78,168,255,.35);background:rgba(78,168,255,.06)}
+  .note.info .ttl{color:var(--blue)}
+  .note ul{margin:8px 0 0 18px;color:var(--sub)}
+  .note li{margin:5px 0}
+
+  /* table */
+  .tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:16px 0;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .tbl th{background:var(--card2);color:var(--sub);font-size:12.5px;text-align:left;padding:12px 14px;font-weight:700;letter-spacing:.3px}
+  .tbl td{padding:12px 14px;border-top:1px solid var(--line);color:#d5dfec;vertical-align:top}
+  .tbl tr:hover td{background:rgba(255,255,255,.02)}
+  .tbl td b{color:#fff}
+  .scroll-x{overflow-x:auto;border-radius:14px}
+
+  /* decision tree */
+  .decision{display:grid;gap:14px}
+  .drow{display:grid;grid-template-columns:1fr 40px 1.4fr;align-items:center;gap:12px}
+  .dnode{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+  .dnode b{display:block;color:#fff;margin-bottom:3px}
+  .dnode small{color:var(--muted)}
+  .arrow{text-align:center;color:var(--orange);font-size:20px}
+  .rec{border-color:rgba(255,138,61,.5)!important;background:rgba(255,138,61,.08)!important}
+
+  /* timeline */
+  .tl{position:relative;margin-top:10px;padding-left:8px}
+  .tl:before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--orange),var(--blue),var(--green))}
+  .phase{position:relative;padding-left:54px;margin-bottom:30px}
+  .phase .pt{position:absolute;left:0;top:2px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:12px;color:#0d1117;background:var(--orange);border:4px solid var(--bg);z-index:2}
+  .phase:nth-child(2) .pt{background:var(--orange)}
+  .phase:nth-child(3) .pt{background:#ffb45c}
+  .phase:nth-child(4) .pt{background:var(--blue)}
+  .phase:nth-child(5) .pt{background:var(--green)}
+  .phase h4{font-size:17px;margin-bottom:3px}
+  .phase .days{font-size:12px;color:var(--orange);font-weight:700;letter-spacing:.5px}
+  .phase .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:12px}
+  .phase ul{margin-left:18px;color:var(--sub);font-size:14px}
+  .phase li{margin:7px 0}
+  .phase li b{color:#fff}
+  .out{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;color:var(--green);
+    background:rgba(55,211,155,.08);border:1px solid rgba(55,211,155,.25);padding:5px 12px;border-radius:8px}
+
+  /* steps */
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:16px 0}
+  .step .sh{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+  .step .sn{flex:none;width:34px;height:34px;border-radius:9px;background:var(--card2);border:1px solid var(--line);
+    display:grid;place-items:center;font-weight:800;color:var(--orange)}
+  .step h4{font-size:17px}
+  .step ol,.step ul{margin:10px 0 10px 20px;color:var(--sub);font-size:14px}
+  .step li{margin:6px 0}
+  .path{background:#0b1018;border:1px dashed var(--line);border-radius:9px;padding:11px 14px;margin:10px 0;
+    font-size:13px;color:var(--blue);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .path b{color:var(--yellow)}
+
+  /* code / prompt */
+  .promptbox{position:relative;background:#0a0f17;border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;margin:12px 0}
+  .promptbox .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .promptbox .bar span{font-size:12px;color:var(--muted);font-weight:700}
+  .copy{cursor:pointer;font-size:11.5px;color:var(--orange);background:rgba(255,138,61,.1);
+    border:1px solid rgba(255,138,61,.3);padding:4px 11px;border-radius:7px;transition:.2s}
+  .copy:hover{background:rgba(255,138,61,.2)}
+  .promptbox pre{white-space:pre-wrap;word-break:break-word;font-size:13px;color:#c8d6e8;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.7}
+
+  /* checklist */
+  .checks{display:grid;gap:8px}
+  .chk{display:flex;align-items:flex-start;gap:12px;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:12px 15px;cursor:pointer;transition:.2s;font-size:14px;color:var(--sub)}
+  .chk:hover{border-color:var(--orange)}
+  .chk input{accent-color:var(--orange);margin-top:4px;width:16px;height:16px;flex:none}
+  .chk:has(input:checked){opacity:.5;text-decoration:line-through}
+  .chk b{color:#fff}
+
+  /* flow strip */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0}
+  .flow .node{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:13px;font-weight:600}
+  .flow .node small{display:block;font-size:10.5px;color:var(--muted);font-weight:400}
+  .flow .fa{color:var(--orange);font-size:16px}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--muted);font-size:13px}
+  footer a{font-size:12px}
+  .src-list{columns:2;column-gap:30px;margin-top:12px;font-size:12px;line-height:1.9}
+  .src-list a{display:block}
+
+  .top-btn{position:fixed;right:20px;bottom:22px;width:42px;height:42px;border-radius:50%;
+    background:var(--orange);color:#0d1117;font-size:20px;font-weight:800;border:none;cursor:pointer;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+  .top-btn.show{opacity:1;pointer-events:auto}
+
+  @media(max-width:860px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .g2,.g3,.g4{grid-template-columns:1fr}
+    .drow{grid-template-columns:1fr}
+    .arrow{transform:rotate(90deg)}
+    .src-list{columns:1}
+  }
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span>2026 最新版 · 信息截至 2026 年 12 月 · 以平台后台实时规则为准</div>
+    <h1>用 AI 打通跨境电商，<br><span class="g">以阿里巴巴为基座</span>的最短路。</h1>
+    <p class="lead">这是一份给<b>零基础小白</b>的保姆级作战手册：从「选哪条路」到「第一单」，把 <b>1688 货源 → 速卖通/国际站 → AI 全链路提效 → 合规收款</b> 串成一条可照抄的流水线。你不需要懂英语、不需要囤货、不需要美工——<b>AI 补位，你做决策</b>。</p>
+    <div class="kpis">
+      <div class="kpi"><div class="n">30<em> 天</em></div><div class="l">从 0 到跑通首单的冲刺周期</div></div>
+      <div class="kpi"><div class="n">0<em> 元</em></div><div class="l">速卖通入驻注册费 / 年费</div></div>
+      <div class="kpi"><div class="n">60<em> 秒</em></div><div class="l">国际站 AI 极简发品速度</div></div>
+      <div class="kpi"><div class="n">1<em> 万元起</em></div><div class="l">普通类目保证金（可退）</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- TOC -->
+<nav class="toc"><div class="wrap">
+  <a href="#tiktok">TikTok 主线·解封到首单</a>
+  <a href="#intel">情报站（飞书官方群）</a>
+  <a href="#today">今天开搭</a>
+  <a href="#openstore">从零开店（第一步）</a>
+  <a href="#commander">指挥官体系</a>
+  <a href="#selection">选品与市场决策</a>
+  <a href="#execution">双轨执行表</a>
+  <a href="#strategy">战略总览</a>
+  <a href="#path">路径选择</a>
+  <a href="#roadmap">30天地图</a>
+  <a href="#action">保姆级实操</a>
+  <a href="#ai">AI 工具矩阵</a>
+  <a href="#prompt">提示词库</a>
+  <a href="#cost">成本账本</a>
+  <a href="#compliance">合规红线</a>
+  <a href="#checklist">每日 SOP</a>
+  <a href="#resources">资源来源</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- TIKTOK ACTIVATED -->
+<section id="tiktok">
+  <div class="sec-h"><div class="sec-no" style="background:linear-gradient(135deg,var(--coral),var(--pink))">⚡</div><div><h2>当前主线：TikTok Shop 东南亚店，从"解封恢复"到"能出单"</h2><div class="desc">先解决保证金未缴导致的停用 → 再做激活配置 → 最后跑首单，这一章照着打勾</div></div></div>
+
+  <div class="note warn"><div class="ttl">▲ 当前真实卡点：保证金未缴 → 收到违规通知 / 权限停用（不是售假封号）</div>
+    你的店收到的是<b>"保证金未缴纳"类违规通知</b>，且能正常登录后台——这属于<b class="hl">"补缴即恢复"类型，不是售假/欺诈那种需要举证的封号</b>。官方卖家大学明确：<b>店铺下来 30 天内交保证金不会封店，60 天内可补缴，60 天外会被清退（需重新申请审核）</b>；<b>因未缴保证金收到罚单闭店的，在确保有一个东南亚店铺正常运营的前提下，缴清保证金后 48 小时内即可恢复运营</b>。所以你的动作是"确认到账 → 等 48 小时 → 未恢复再申诉"，而不是走复杂的违规举证。
+  </div>
+
+  <h3>解封恢复 · 三步（按顺序做，别跳过）</h3>
+  <div class="checks" id="cktiktok-unban">
+    <label class="chk"><b>第 1 步｜核实保证金已到账</b>：卖家中心 →「资产 → 保证金」，确认状态为"<b>已缴纳/已到账</b>"而非"处理中"；保留缴费凭证（付款截图/订单号）</label>
+    <label class="chk"><b>第 2 步｜等 48 小时自动恢复</b>：官方口径是缴清后 48 小时内恢复运营；期间登录后台看"店铺诊断 → 违规记录"，确认限制是否解除</label>
+    <label class="chk"><b>第 3 步｜超 48 小时未恢复 → 申诉/工单</b>：在对应违规单点「申诉」，上传<b>保证金到账凭证＋缴费订单号</b>，说明"已补缴，申请复核恢复"；若提示"无法申诉"，走帮助中心工单。<b>注意 30 天首申时限</b></label>
+    <label class="chk">若已被清退（超 60 天未缴）：需<b>重新提交入驻审核</b>，不是申诉能解决的——先确认后台是"停用"还是"已清退"</label>
+  </div>
+  <div class="note tip"><div class="ttl">◆ 申诉材料（这类情况很简单）</div>
+    只需<b>保证金缴纳凭证</b>（付款截图、到账记录、订单号）＋一段异议说明"已按要求补缴，申请恢复经营权限"。不需要物流底单、品牌授权、质检报告——那些是售假/履约违规才要的。若被要求补件，按后台提示在时限内一次性交齐。
+  </div>
+
+  <div class="note info"><div class="ttl">◆ 策略定位</div>
+    恢复后 <b>TikTok Shop 东南亚即为当前主线</b>（你现有店在越南站 VN）；Temu 全托管仍是"最容易验证出单链路"的备选，作为并行保险，不抢跑。越南站的定价要按满减券门槛（满 55,000 VND 减 14,000 VND）算券后价。
+  </div>
+
+  <div class="note warn"><div class="ttl">▲ 两个时间敏感动作，今天先做（错过就亏）</div>
+    ① <b>90 天免佣必须在入驻 30 天内去「任务中心」领取</b>并完成免佣任务，逾期作废——这是真金白银，今天第一件事就去做。<br>
+    ② 后台「资产 → 保证金」核查是否具备<b>「0 元试运营」（最高 90 天保证金豁免）</b>资格。你已缴保证金，走的是<b>常规账期（东南亚 T+14，送达后约 14 天结算）</b>，比 0 元试运营的"送达后 30 天"回款更快，所以不必后悔；但若后台显示可退差额，按平台规则处理即可。
+  </div>
+
+  <h3>今天必做 · 店铺激活配置清单（打勾自动保存）</h3>
+  <div class="checks" id="cktiktok-activate">
+    <label class="chk"><input type="checkbox">进入<b>任务中心</b>领取「90 天免佣」＋查看新商启动计划可领任务</label>
+    <label class="chk"><input type="checkbox">核对<b>店铺资料</b>：公司/法人/执照与入驻提交完全一致，完成人脸/视频核验</label>
+    <label class="chk"><input type="checkbox">绑定<b>跨境收款账户</b>（连连/Payoneer），主体与执照同名，开通结算</label>
+    <label class="chk"><input type="checkbox">设置<b>发货仓＋退货地址</b>（国内集运仓即可），套用平台默认运费模板</label>
+    <label class="chk"><input type="checkbox">完善<b>英文店名/Logo/简介/售后政策</b>，开启 IM 客服与自动翻译、设置在线时段</label>
+    <label class="chk"><input type="checkbox">绑定并开通<b>TikTok 企业号</b>（后续短视频挂车与引流的主账号）</label>
+    <label class="chk"><input type="checkbox">东南亚站点填写 <b>GST/税号</b>信息（如后台提示），签署物流/结算协议</label>
+  </div>
+
+  <h3>站点优先级 · 先打一个市场，别一上来铺五国</h3>
+  <div class="scroll-x"><table class="tbl">
+    <tr><th>优先级</th><th>站点</th><th>为什么</th><th>打法</th></tr>
+    <tr><td><b class="hl">① 首选</b></td><td><b>泰国</b></td><td>年轻、悦己型社交消费，<b>愿为设计付溢价</b>——情绪价值毛绒最能卖出"心价比"</td><td>本地语言内容＋设计感主图，先跑通单款模型</td></tr>
+    <tr><td>② 第二</td><td><b>菲律宾</b></td><td>女性占比高、冲动消费、客单 $5–15，<b>促销敏感度极高</b>，节日密集</td><td>走量＋满减券＋大促节奏，靠折扣撬转化</td></tr>
+    <tr><td>③ 扩张</td><td>马来西亚 / 越南</td><td>模型跑通后复制，一照可开多店（东南亚最多 5 国）</td><td>复用已验证爆款＋内容，不重新试错</td></tr>
+    <tr><td>④ 谨慎</td><td>印尼</td><td>体量最大但价格敏感、文化与合规要求多</td><td>等有经验后再进，避免初期踩合规坑</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:12px">说明：官方案例也是"先用泰国站单品测试，跑通后复制到菲律宾/马来西亚"，与你现在的阶段一致。</p>
+
+  <h3>冷启动四阶段 · 达人 / 投流 / 自营按时间窗口依次上</h3>
+  <div class="scroll-x"><table class="tbl">
+    <tr><th>阶段</th><th>时间</th><th>核心动作</th><th>合格线</th></tr>
+    <tr><td><b>① 激活+上架</b></td><td>今天</td><td>完成上方配置清单；先上 <b>3–5 款毛绒包挂</b>（不盲目铺 50 款），标题用「核心词＋属性＋场景」，主图白底＋场景图＋15–30 秒视频</td><td>商品审核通过、店铺可正常展示</td></tr>
+    <tr><td><b>② 达人分销打底</b></td><td>第 1–2 周</td><td>找 <b>10–15 个本地小达人</b>（粉丝 3k–3w、当地语言、近 30 天有更新），出 <b>5–10 条挂车视频</b>。<b>必须用当地语言建联</b>——英文在泰/越/印尼回复率不到 5%，本地语可达 15–25%</td><td>单条视频销量 20–50 即合格</td></tr>
+    <tr><td><b>③ 投流放大</b></td><td>第 3–4 周</td><td>把 <b>已验证挂车转化</b>的 2–3 条视频用 <b>Spark Ads</b> 投流，日 $50 起，跑出数据再加到 $200；<b>不要拿自然流量视频去投</b></td><td>ROI 稳定后放量</td></tr>
+    <tr><td><b>④ 自营兜底</b></td><td>第 5–6 周</td><td>店铺自播＋主页承接（东南亚自播出单成本可能比达人分销还低）；同步做新商任务领满减券/广告金</td><td>日均 GMV 冲 $50，解锁下一档激励</td></tr>
+  </table></div>
+
+  <div class="note info"><div class="ttl">◆ AI 高结合：平台免费的 Symphony 工具包（正好对上你的打法）</div>
+    TikTok Shop 官方开放 <b>Symphony AI 创意工具包</b>：<b>商品一键成片、数字人口播、多语种视频翻译配音</b>——把你已备好的中文素材一键转成泰语/英语/越南语，系统自动做语音翻译、字幕替换与口型匹配。<b>这是"你做指挥官、AI 做出片"的核心杠杆</b>，不用自己拍、不用请外语剪辑。后台还配有 POP 商家中心 APP、销售加速工具、商品机会中心。
+  </div>
+
+  <h3>新商启动计划 · 任务清单（领券＋广告金，边做边领）</h3>
+  <div class="checks" id="cktiktok-task">
+    <label class="chk">学习新商必修课（领券基础任务）</label>
+    <label class="chk">上传 <b>50 个</b>审核通过商品（进阶档 150 个）</label>
+    <label class="chk">用销售加速工具优化 <b>3 个</b>商品</label>
+    <label class="chk">创建 <b>10 个</b>秒杀商品</label>
+    <label class="chk">配置联盟<b>公开计划 10 个</b>或<b>定向计划 5 个</b></label>
+    <label class="chk">设置自动审核样品 <b>≥5 个</b></label>
+    <label class="chk">开通广告账户并投流 <b>$50 以上</b></label>
+    <label class="chk">达人短视频 <b>≥10 条</b>；有效电商直播 <b>≥3 场</b></label>
+    <label class="chk">领到的满减券（泰国满 80 减 20 THB 等）有效期通常 7 天，<b>动销快时集中领用</b></label>
+  </div>
+
+  <div class="promptbox"><div class="bar"><span>PROMPT · 本地语言达人建联私信（AI 翻译＋本土化）</span><button class="copy">复制</button></div><pre>我是 TikTok Shop 泰国站新店，主营原创治愈系毛绒包挂（情绪陪伴类小物），想邀请你体验并合作。
+产品卖点：可爱原创设计、轻巧好挂、适合作为自我关爱小礼物；供货价与佣金可谈，可免费寄样 1–2 件。
+请把上面这段写成 3 条不同语气的 Thai（泰语）私信：①礼貌正式 ②亲切口语 ③简短直接。
+要求：使用泰国本地电商常用表达，自然不生硬，不要机翻腔；末尾附一句中文对照，方便我核对意思。</pre></div>
+  <div class="promptbox"><div class="bar"><span>脚本 · 挂车短视频结构（首帧钩子＋场景种草＋引导下单）</span><button class="copy">复制</button></div><pre>首帧钩子(0-3s)：一个疲惫的人低头刷手机，包上挂着毛绒小搭子；字幕"成年人的崩溃，只需要一个不会说话的朋友"
+场景种草(3-12s)：手捏玩偶→挂回包上→出门→路人微笑；字幕"把它挂在包上，像带了个小搭子"
+卖点锚定(12-18s)：特写材质与挂扣；字幕"原创设计、轻巧不掉、可机洗/擦拭"
+引导下单(18-20s)：弹小黄车；字幕"给自己一点小确幸 🧸 现在下单"
+要求：把字幕分别输出泰语版和英语版，保留情绪语气，不要直译腔。</pre></div>
+
+  <div class="note tip"><div class="ttl">◆ 今天收工验收</div>
+    免佣已领、店铺配置 7 项全打勾、<b>越南站（VN）</b>3–5 款毛绒包挂已上架待审、首批达人名单已列 10 个、第一条挂车视频脚本已生成。<b>做到这 5 条，主线就算正式启动</b>——明天开始铺达人内容。
+  </div>
+</section>
+
+<!-- FEISHU INTEL -->
+<section id="intel">
+  <div class="sec-h"><div class="sec-no" style="background:linear-gradient(135deg,var(--blue),var(--teal))">◈</div><div><h2>情报站：飞书官方群 + 平台最新链路（2026/12/22 实读）</h2><div class="desc">从你加入的官方群实读整理：公开课表、政策通知、官方资源，以及甄别原则</div></div></div>
+
+  <div class="note info"><div class="ttl">◆ 情报源说明</div>
+    实读你的飞书群：<b>「TikTok Shop东南亚跨境圈④」</b>（活跃官方群，运营"韩霞"每日发课表/政策，更新至 2026-12-22）；另一个「⑤高阶群」已于 <b>2024-03-20 解散</b>，无参考价值。<b>以下均为官方答疑/课程信息，非群友二手解读</b>。
+  </div>
+
+  <h3>本周官方公开课（可直接进直播间）</h3>
+  <div class="scroll-x"><table class="tbl">
+    <tr><th>日期</th><th>主题</th><th>时间</th><th>与你相关度</th></tr>
+    <tr><td><b>12/22 今天</b></td><td>《TikTok Shop 东南亚短视频制作与转化链路拆解》</td><td>15:00–16:00</td><td><b class="hl">★★★ 最相关</b>——正是你现在要做的"爆款短视频+挂车转化"，强烈建议听</td></tr>
+    <tr><td>12/25 周五</td><td>《3C手机配件类目趋势政策及商业化培训》</td><td>15:00–16:30</td><td>★ 你做毛绒包挂，非本类目，可不听；想了解 GMV Max 投放可选</td></tr>
+    <tr><td>每周四</td><td>《星期四答疑会》——本周政策变化+经理在线答疑</td><td>14:30–15:30</td><td>★★ 盯政策变化，有问题现场问官方经理</td></tr>
+    <tr><td>12/15 已过</td><td>《TikTok Shop东南亚基础直播玩法》</td><td>回放可查</td><td>★★ 第5–6周做店铺自播时看回放</td></tr>
+    <tr><td>11/24 已过</td><td>《TikTok Shop东南亚跨境达人联盟玩法》</td><td>回放可查</td><td>★★★ 第1–2周铺达人前看回放</td></tr>
+  </table></div>
+  <p class="muted" style="font-size:12px">直播链接在群公告/当日消息里（vc-my.larkoffice.com）；如显示人数已满，开播时点链接即可进。课程简介与回放见下方官方资源。</p>
+
+  <h3>最新政策通知（群内 12/17）</h3>
+  <div class="note warn"><div class="ttl">▲ 新加坡站佣金费率调整</div>
+    平台将于 <b>2026/12/28 00:00（GMT+8）</b>起调整<b>新加坡市场</b>平台佣金费率。你的店在<b>越南站</b>，<b>不直接受影响</b>；但这是东南亚佣金整体收紧的信号，后续越南若跟进要第一时间算进定价。<b>以商家大学原文为准</b>。
+  </div>
+
+  <h3>官方资源入口（收藏）</h3>
+  <div class="grid g2">
+    <div class="card"><p><b>东南亚跨境公开课及回放</b><br>seller.tiktokshopglobalselling.com/university → 搜"东南亚跨境公开课"</p></div>
+    <div class="card"><p><b>商家大学政策中心</b><br>群内政策通知均附 knowledge_id 链接，点进看原文</p></div>
+    <div class="card"><p><b>短视频制作与转化链路课</b><br>今日 15:00，官方经理主讲，新商家适用</p></div>
+    <div class="card"><p><b>星期四答疑会课程简介</b><br>bytedance.sg.larkoffice.com 文档（群内链接）</p></div>
+  </div>
+
+  <div class="note tip"><div class="ttl">◆ 情报甄别原则（Temu"免费"坑的教训）</div>
+    <b>官方群课表、政策通知、商家大学原文＝可信</b>；<b>群友二手解读、招商"带节奏"、付费代运营/内部名额＝一律以卖家后台规则为准</b>。任何与后台不一致的说法，先当谣言处理，再到官方渠道核对。这也是我们整套手册的信息纪律。
+  </div>
+</section>
+
+<!-- TODAY LAUNCH -->
+<section id="today">
+  <div class="sec-h"><div class="sec-no" style="background:linear-gradient(135deg,var(--green),var(--teal))">▶</div><div><h2>今天开搭：一天搭完整个架子，次日上架跑链路</h2><div class="desc">2026/12/22 作战专章 · 6 块架子今天全部搭完，照着打勾推进</div></div></div>
+
+  <div class="note warn"><div class="ttl">▲ 先认清一个现实约束，别被它卡住</div>
+    个体户执照今天提交，最快次日、通常 1–3 工作日下证；<b>TikTok Shop 还要求执照满 14 天</b>。想更快跑通链路，可走 <b>Temu 全托管个人店</b>：支持凭本人身份证＋同名银行卡注册，<b class="hl">但绝不是"零成本开店"</b>——基础保证金常见 <b>¥1000（可退≠免费）</b>，另有寄样、国内头程、包装贴标、核价压价与 30–45 天回款账期等真实资金占用（见下表）；且个人店类目受限、能否开放及保证金金额以后台审核为准。所以今天的打法是——<b>用 Temu 全托管抢跑链路验证，同时办执照为 14 天后的 TikTok Shop 铺路，两条并行不冲突</b>。我们主推的<b>毛绒包挂无电池、无强制认证负担</b>，是跑通链路最轻的选品。
+  </div>
+
+  <h3>先算清账 · Temu 全托管真实成本明细（别把"注册不收费"当成"开店不花钱"）</h3>
+  <div class="scroll-x"><table class="tbl">
+    <tr><th>费用项</th><th>金额 / 口径</th><th>性质</th></tr>
+    <tr><td>入驻费 / 年费 / 月租</td><td><b>¥0</b></td><td><span class="hl-g">确实不收</span></td></tr>
+    <tr><td>全托管销售佣金</td><td><b>¥0</b>（平台核价后自营）</td><td><span class="hl-g">确实不收</span>，但核价通常预留 <b>10–15% 降价空间</b>，等于变相压低供货价</td></tr>
+    <tr><td>跨境干线 / 清关 / 尾程</td><td>平台承担</td><td><span class="hl-g">全托管核心红利</span>，卖家只发到国内仓</td></tr>
+    <tr><td><b>基础保证金</b></td><td>常见 <b>¥1000</b>（可退）</td><td><b class="hl">必须占用，可退 ≠ 免费</b>；是否预缴或从回款扣以后台为准</td></tr>
+    <tr><td>寄样</td><td>¥100–500 / 次</td><td>硬性支出，核价/质检环节发生</td></tr>
+    <tr><td>国内头程（发国内仓）</td><td>1–3 元 / 公斤</td><td>硬性支出，按发货量计</td></tr>
+    <tr><td>包装 / 贴标</td><td>0.3–1 元 / 件</td><td>硬性支出，中性包装＋贴码</td></tr>
+    <tr><td>合规认证（视类目）</td><td>毛绒包挂一般无强制项</td><td>带电池 / 玩具 / 母婴 / 化妆品另计</td></tr>
+    <tr><td>回款账期</td><td>约 <b>30–45 天</b></td><td>现金流占用，不是出单即到账</td></tr>
+  </table></div>
+  <div class="note tip"><div class="ttl">◆ 一句话结论</div>
+    所谓"免费开 Temu"指的是<b>入驻不收费、不抽销售佣金</b>，不是开店不花钱。跑通毛绒包挂这条链路，<b>保守先备约 ¥1500 现金</b>（保证金＋寄样＋头程＋包材＋账期缓冲）。政策与费率动态调整，最终以卖家后台最新公告为准。
+  </div>
+
+  <h3>今日 6 块架子 · 逐时段打勾清单</h3>
+  <p>打勾自动保存在本机。<b>今天的目标不是完美，是"6 块全部动了 + 明天能提报"。</b></p>
+
+  <div class="checks" id="cktoday-am">
+    <div class="muted" style="font-size:12px;font-weight:700;margin:6px 0">☀ 上午 09:00–12:00 · 主体架 + 收款架</div>
+    <label class="chk"><input type="checkbox">提交<b>个体户执照</b>网申（经营范围含"电子商务/进出口"，为14天后B轨）</label>
+    <label class="chk"><input type="checkbox">注册 <b>Temu 卖家账号</b>：seller.temu.com → 选"个人店/全托管" → 身份证＋同名银行卡＋人脸实名，<b>后台确认保证金与开放类目</b>（非免费，见上表）</label>
+    <label class="chk"><input type="checkbox">注册连连 / PingPong 收款账户并完成实名认证</label>
+  </div>
+  <div class="checks" id="cktoday-pm">
+    <div class="muted" style="font-size:12px;font-weight:700;margin:6px 0">◐ 下午 14:00–17:30 · 货源架 + AI岗位架 + 素材架</div>
+    <label class="chk"><input type="checkbox">1688 搜"<b>毛绒公仔挂件 原创</b>"，按旺旺三问谈 3 家，锁定 1 家可一件代发＋中性包装</label>
+    <label class="chk"><input type="checkbox">补齐 6 个 AI 岗位提示词（情报官/选品官已定稿，其余 4 个用下方素材包＋提示词库）</label>
+    <label class="chk"><input type="checkbox">用下方「首款上架素材包」生成 1 款毛绒包挂的标题/五点/主图词/视频脚本</label>
+  </div>
+  <div class="checks" id="cktoday-night">
+    <div class="muted" style="font-size:12px;font-weight:700;margin:6px 0">🌙 晚上 19:30–21:30 · 直播架 + 次日备货</div>
+    <label class="chk"><input type="checkbox">定直播栏目名＋简介＋首批 10 条选题（见下方直播骨架）</label>
+    <label class="chk"><input type="checkbox">开<b>第一场 20 分钟晚间复盘直播</b>：主题"今天我一个人搭完了跨境全套架子"</label>
+    <label class="chk"><input type="checkbox">整理次日 Temu 提报清单：3–5 款毛绒包挂＋供货价（¥9–12，见选品章）</label>
+  </div>
+  <div class="checks" id="cktoday-next">
+    <div class="muted" style="font-size:12px;font-weight:700;margin:6px 0">▶ 次日 12/23 · 上架跑链路</div>
+    <label class="chk"><input type="checkbox">Temu 个人店提报 3–5 款毛绒包挂，填供货价</label>
+    <label class="chk"><input type="checkbox">通过平台核价 → 确认供货价 → 按仓单发国内仓</label>
+    <label class="chk"><input type="checkbox">走通「提报→核价→备货→发货」链路，并记录每个环节耗时</label>
+    <label class="chk"><input type="checkbox">查执照下证进度，开始数满 14 天倒计时（到期开 TikTok Shop）</label>
+  </div>
+
+  <h3>实物 ① · 首款毛绒包挂「上架素材包」（次日直接填）</h3>
+  <p>以"卡通拟人毛绒包挂"为例，情绪主张是<b>「把它挂在包上，就像带了一个不会评判你的小搭子」</b>。Temu 全托管由平台定价优化，以下标题/五点主要供 B 轨（TikTok Shop / Shopee）用，A 轨提报只需款图＋供货价。</p>
+  <div class="promptbox"><div class="bar"><span>Listing · 英文标题（SEO＋情绪）</span><button class="copy">复制</button></div><pre>Cute Plush Bag Charm, [Animal/Fruit] Keychain Pendant, Soft Emotional Companion Doll for Backpack Handbag, Kawaii Gift for Her</pre></div>
+  <div class="promptbox"><div class="bar"><span>Listing · 五点描述（把功能翻成情绪）</span><button class="copy">复制</button></div><pre>✦ YOUR LITTLE COMPANION: A soft, smiling friend that goes everywhere with you — a tiny comfort on stressful days, no words needed.
+✦ CARRY YOUR MOOD: Clip it to your bag, keys or desk; turns an ordinary backpack into a conversation starter.
+✦ GIFT THAT SAYS "I GET YOU": Perfect for birthdays, self-care treats, or cheering up a friend who needs a hug.
+✦ SOFT &amp; LIGHT: High-density plush, ~40g, cozy to touch, sturdy clasp that stays put.
+✦ ORIGINAL DESIGN: Thoughtful details and gentle colors — not a mass-market copy. Spot-clean friendly.</pre></div>
+  <div class="promptbox"><div class="bar"><span>PROMPT · 主图/场景图生成</span><button class="copy">复制</button></div><pre>Product photography of a cute original [animal/fruit] plush bag charm clipped to a canvas tote bag, soft pastel macaron colors, warm natural daylight, cozy cafe desk background, shallow depth of field, lifestyle emotional warmth, realistic photo, no text, no watermark. 另外生成3张：①纯白底主图 ②挂在背包上的街拍 ③作为礼物捧在手心的特写。</pre></div>
+  <div class="promptbox"><div class="bar"><span>脚本 · 15 秒带货短视频（情绪钩子）</span><button class="copy">复制</button></div><pre>0-3s｜镜头：一个人低头刷手机、表情疲惫，背包上挂着这个小玩偶
+     字幕："成年人的崩溃，有时候只需要一个不会说话的朋友"
+3-8s｜特写：手轻轻捏一下玩偶、挂回包上，跟着人出门
+     字幕："把它挂在包上，像带了个小搭子"
+8-13s｜街拍：路人微笑、朋友指着问"哪买的"
+     字幕："它替我说了那句不好意思开口的话"
+13-15s｜定格＋行动："给自己一点小确幸 🧸"</pre></div>
+
+  <h3>实物 ② · 直播栏目骨架（今晚就能开第一场）</h3>
+  <div class="scroll-x"><table class="tbl">
+    <tr><th>要素</th><th>定稿（可直接用 / 改名字即可）</th></tr>
+    <tr><td><b>栏目定位</b></td><td>不从"教", 从"陪"——<b>「一个普通人的跨境从0实战日记」</b>，观众是"跟我一起从0做的人"，你是队长不是老师</td></tr>
+    <tr><td><b>账号简介</b></td><td>不画饼、不卖课，只晒真实后台和真实数据。记录从办执照到第1单的全过程，陪你一起从0开始 🧸</td></tr>
+    <tr><td><b>早晚栏目</b></td><td>☀ 早 15 分「今日作战会」定 3 个指令＋1 个决策｜🌙 晚 20 分「战场复盘」晒真实进度＋数据＋踩坑</td></tr>
+  </table></div>
+  <p><b>首批 10 条选题</b>（前 10 场直播/短视频照着走，避免定位漂移）：</p>
+  <div class="grid g2">
+    <div class="card"><p>1｜Day1：我一个人，今天搭完了跨境全套架子<br>2｜为什么我选了情绪价值毛绒，不选 3C<br>3｜办个体户执照踩的坑（经营范围怎么填）<br>4｜Temu 个人店 vs 个体店，我怎么选<br>5｜1688 谈货源：我是怎么三问厂家的</p></div>
+    <div class="card"><p>6｜我把第1款毛绒包挂上架了，报价多少<br>7｜第一次核价被压价，我怎么算的账<br>8｜真实数据：今天花了多少钱、几件咨询<br>9｜为什么放弃"学完再开始"<br>10｜第一周复盘：跑通了什么、卡在哪</p></div>
+  </div>
+  <div class="promptbox"><div class="bar"><span>脚本 · 晚间 20 分钟复盘直播流程</span><button class="copy">复制</button></div><pre>【开场 2分】今天日期 + 一句话状态（不装，真实）
+【进度 8分】对照今日清单逐条说：哪几条打勾、哪几条没做完、为什么（照实）
+【真实数据 5分】今天花了多少钱、联系几家货源、提报几款、有无核价/咨询
+【踩坑+决策 3分】今天学到的一个坑 + 明天要改的一件事
+【收尾 2分】立明天第一个 flag，邀请观众一起打卡
+铁律：不谈"月入十万"，只谈今天真实发生的数字。</pre></div>
+
+  <div class="note tip"><div class="ttl">◆ 今天收工的验收标准</div>
+    Temu 账号能登录、执照已提交、1 家货源已锁定、首款素材包已生成、直播已开第一场、次日提报清单就绪。<b>做到这 6 条，架子就搭完了</b>——明天只管提报，链路自然跑起来。
+  </div>
+</section>
+
+<!-- 00 OPEN STORE -->
+<section id="openstore">
+  <div class="sec-h"><div class="sec-no" style="background:linear-gradient(135deg,var(--red),var(--coral))">0</div><div><h2>从零开店：你现在真正要动手的第一步</h2><div class="desc">没有执照＝开不了任何正规跨境店。这一章把「从没执照到双店开张」的全流程讲清</div></div></div>
+
+  <div class="note warn"><div class="ttl">▲ 先认清起点：长期正规经营绕不开营业执照</div>
+    速卖通、Shopee、TikTok Shop 均要求<b>营业执照</b>（个体工商户即可，不用注册公司）；Temu 虽开放凭个人身份证注册全托管个人店的通道，但<b>类目受限、保证金与审核以后台为准，且同样不是零成本</b>。所以对长期经营而言，你真正的第一步不是选品、不是上架，而是<b>办一张个体户营业执照</b>。好消息：执照本身全程网办、多数地区 1–3 个工作日下证、政府零收费——但<b>"办执照免费"≠"开店免费"</b>，平台保证金与运营资金另算。
+  </div>
+
+  <h3>第 1 步 · 办个体工商户执照（今天就能启动）</h3>
+  <div class="scroll-x"><table class="tbl">
+    <tr><th>项目</th><th>怎么办 / 要什么</th></tr>
+    <tr><td><b>办理渠道</b></td><td>各地"政务服务网"/"一网通办"APP 或微信"电子营业执照"小程序，搜"个体工商户设立登记"，全程网办、0 次跑现场</td></tr>
+    <tr><td><b>所需材料</b></td><td>① 经营者身份证正反面影印件；② 经营场所证明（自有房产/租赁合同，或用平台提供的网络经营场所）；③ 申请书（系统自动生成）；④ 人脸识别实名认证</td></tr>
+    <tr><td><b>经营范围</b></td><td><b class="hl">关键</b>：勾选/填写包含"电子商务""互联网销售""货物进出口"类目——TikTok Shop 虽不强制，但写上审核更顺、后续少变更</td></tr>
+    <tr><td><b>时间/费用</b></td><td>承诺 1–3 个工作日，快的地区当天/2 小时；<b>政府行政收费已取消，0 元</b>（别被代办骗钱）</td></tr>
+    <tr><td><b>名称格式</b></td><td>行政区划＋字号＋行业＋组织形式，如"XX市XX区XX电子商务商行"，备 2–3 个防重名</td></tr>
+  </table></div>
+  <div class="note tip"><div class="ttl">◆ 关于"经营场所"——没实体店也能办</div>
+    纯线上经营可用<b>电商平台提供的网络经营场所</b>办理个体户登记（需平台出具允许使用网络场所的文件）。若当地要求实体地址，可用自有房产、租赁商铺，或找合规的集群注册地址。<b>具体以你所在地市场监管部门口径为准</b>，办理前先打当地 12315/政务热线确认。
+  </div>
+
+  <h3>第 2 步 · 办收款账户（与执照同时推进）</h3>
+  <p>跨境回款需要一个第三方收款账户，主流是<b>连连支付、PingPong、万里汇（WorldFirst）、Airwallex</b>。要求主体与营业执照同名；个体户店铺通常可绑定经营者同名银行卡。提前注册并实名认证，避免下店后卡在收款环节。</p>
+
+  <h3>第 3 步 · 等执照满 14 天（这段窗口别浪费）</h3>
+  <p>TikTok Shop 明确要求执照<b>注册满 14 个自然日</b>才能申请（企业、个体户一视同仁）。这 14 天不是空等——正好用来跑前面章节的选品清单、用 AI 备好素材、在 1688 谈好 3 家货源。<b>执照一下来就立刻提交，别浪费这个并行窗口。</b></p>
+
+  <h3>第 4 步 · 双轨并行开店（执照满 14 天后）</h3>
+  <div class="grid g2">
+    <div class="card"><h4><span class="tag t-g">A 轨</span>Temu 全托管</h4><p><b>门槛</b>：个体店/个人店可入（个人店类目受限）。<b>保证金</b>：常见 ¥1000（可退≠免费，是否预缴/从回款扣以后台为准）；<b>真实支出</b>：寄样 ¥100–500、国内头程 1–3 元/公斤、包材贴标 0.3–1 元/件，核价预留 10–15% 降价空间，回款账期 30–45 天，<b>跑通建议备约 ¥1500 现金</b>（详见「今天开搭」成本明细表）。<b>材料</b>：营业执照/身份证＋经营者同名银行卡＋法人人脸实名。<b>时效</b>：资料齐全 1–3 工作日，个人店约 1–2 周。<b>流程</b>：seller.temu.com 注册 → 选"跨境卖家/个体户" → 传资质＋人脸 → 填店铺名/类目 → 审核 → 签约 → 提报商品核价 → 发货到国内仓。<b>目标</b>：最快跑出第一单。</p></div>
+    <div class="card"><h4><span class="tag t-p">B 轨</span>TikTok Shop 东南亚</h4><p><b>新政红利</b>：2026.8.31 起个体户<b>免流水、免邀请码</b>，直接选"个体工商户→我没有经验"。<b>保证金</b>：$90/店（新商可豁免期），一执照可开 5 国共 25 店。<b>材料</b>：个体户执照（满14天）＋法人身份证（有效期＞6个月）＋店铺英文名/头像。<b>时效</b>：3–5 工作日下店。<b>流程</b>：官方入驻通道注册 → 选市场（菲律宾/泰国等）→ 选"否，无邀请码" → 传资质＋人脸 → 审核下店。<b>目标</b>：内容电商做利润。</p></div>
+  </div>
+  <div class="note warn"><div class="ttl">▲ 入驻三个高频驳回原因</div>
+    ① <b>执照经营范围与所售类目不符</b>；② 法人信息与执照不一致、人脸未本人核验；③ 手机号/邮箱曾注册过该平台（需用全新未用过的）。另外 Shopee 严格"一店一 IP 一设备"，别用同一电脑多开，否则关联封号。
+  </div>
+
+  <h3>第 5 步 · 上架首款 → 出单 → 复盘</h3>
+  <p>下店后立即上架（别空店太久，平台会给新手任务流量扶持）。用你已备好的选品清单和 AI 素材，先上<b>毛绒包挂 + 香薰夜灯</b>各 3–5 款测试。A 轨报供货价等核价，B 轨发短视频挂车。跑出数据后再放量。</p>
+
+  <h3>你的"今天行动清单"</h3>
+  <div class="checks" id="ckopen">
+    <label class="chk"><input type="checkbox">打开所在地政务服务网/APP，找到"个体工商户设立登记"入口</label>
+    <label class="chk"><input type="checkbox">准备身份证影印件、经营场所证明，确认经营范围含"电子商务/进出口"</label>
+    <label class="chk"><input type="checkbox">提交申请，完成人脸识别实名认证（今天提交）</label>
+    <label class="chk"><input type="checkbox">注册连连/PingPong/万里汇收款账户并实名认证</label>
+    <label class="chk"><input type="checkbox">执照下来后开始数 14 天，期间跑选品+备素材+谈货源</label>
+    <label class="chk"><input type="checkbox">满 14 天：提交 Temu 全托管 + TikTok Shop 东南亚双店入驻</label>
+  </div>
+  <div class="note info"><div class="ttl">◆ 开店费用小结（避免被坑）</div>
+    个体户执照 <b>0 元</b>（政府免费）｜收款账户 <b>0 元</b>｜Temu 全托管保证金常见 <b>¥1000</b>（可退≠免费，另有寄样/头程/包材/账期资金，详见「今天开搭」成本明细）｜TikTok Shop 保证金 <b>$90/店</b>（新商可豁免）。<b>注意："官方入驻通道不收代办费" ≠ "开店零成本"</b>——任何声称"付费代开、内部邀请码、包下店"的都是骗局，但保证金、寄样、物流、包材、合规与账期占用是真实成本。费率与政策动态调整，以各平台卖家后台最新公告为准。
+  </div>
+</section>
+
+<!-- 0 COMMANDER -->
+<section id="commander">
+  <div class="sec-h"><div class="sec-no" style="background:linear-gradient(135deg,var(--purple),var(--blue))">★</div><div><h2>指挥官体系：先搭架子，再谈打仗</h2><div class="desc">你是指挥官，不是操作工——这一章教你怎么"指挥"，而不是怎么"干"</div></div></div>
+
+  <div class="note info"><div class="ttl">◆ 指挥官信条</div>
+    你不需要会做每一件事，你需要知道<b>让谁做、做成什么样、怎么验收</b>。整套体系分三层，从下往上搭：<br>
+    <b>L1 架子（怎么指挥）</b> → 把生意拆成 6 个 AI 岗位 → <b>L2 壁垒（凭什么赢）</b> → 把重复劳动沉淀成资产 → <b>L3 产物（交付什么）</b> → 输出有情绪价值的产物。
+  </div>
+
+  <h3>L1 · 搭架子： your 6 个 AI 岗位，你只保留 3 个动作</h3>
+  <div class="scroll-x"><table class="tbl">
+    <tr><th style="width:96px">AI 岗位</th><th>它负责</th><th>你给它的指令（用提示词）</th><th>你只做的动作</th></tr>
+    <tr><td><b>情报官</b><br><span class="tag t-b">调研</span></td><td>市场趋势、竞品差评、需求验证</td><td>"分析【品类】在【市场】的需求与痛点，列出3个机会"</td><td rowspan="6" style="background:rgba(169,139,255,.06)"><b>只做三件事：</b><br><br>① <b class="hl">下指令</b>——说清目标/标准/格式<br><br>② <b class="hl">审方案</b>——把关事实与合规<br><br>③ <b class="hl">做决策</b>——选品/定价/投放拍板<br><br><span class="muted" style="font-size:12px">其余执行全部交给 AI 岗位</span></td></tr>
+    <tr><td><b>选品官</b><br><span class="tag t-g">选品</span></td><td>找货源、算利润、看供需比</td><td>"按利润≥X、重量≤Y、退货率≤Z 筛出候选品"</td></tr>
+    <tr><td><b>内容官</b><br><span class="tag t-o">素材</span></td><td>主图、场景图、短视频、文案</td><td>"把这段卖点做成15秒带货视频+3张场景图"</td></tr>
+    <tr><td><b>翻译官</b><br><span class="tag t-y">本地化</span></td><td>多语言 Listing、客服话术</td><td>"按【市场】表达习惯本地化，非直译，避禁忌"</td></tr>
+    <tr><td><b>客服官</b><br><span class="tag t-p">接待</span></td><td>7×24 多语自动回复、询盘初筛</td><td>"上传话术库，自动回常见问题，高意向转人工"</td></tr>
+    <tr><td><b>数据官</b><br><span class="tag t-b">复盘</span></td><td>盯四率、出周报、异常预警</td><td>"用这份数据表算点击/转化/退款，给3条建议"</td></tr>
+  </table></div>
+
+  <div class="note tip"><div class="ttl">◆ 架子搭好的标志</div>
+    你每天花在"亲自操作"上的时间 &lt; 30 分钟，其余都是<b>审批和决策</b>。如果还在自己抠图、逐条回客服、手算利润——架子没搭起来，回去补提示词库。
+  </div>
+
+  <h3>▶ 第一步（今天就能做）：定稿并跑通「情报官 + 选品官」</h3>
+  <p>架子的第一块砖，是把两个最关键岗位的指令<b>定稿成可复制的成品</b>——不用从空白写起，复制下面两段、把【】换成你的信息，就能发出指挥官的第一条指令。今天只需 60–90 分钟。</p>
+
+  <div class="promptbox"><div class="bar"><span>指令 1 · 情报官（市场机会扫描）</span><button class="copy">复制</button></div><pre>你是我的跨境市场情报官。我准备用 Temu 全托管（A轨，先跑出单）+ Shopee 东南亚（B轨，做利润）双轨起步，货源走 1688 跨境专供一件代发。
+请针对品类【家居收纳】做一次机会扫描，目标市场【美国 / 东南亚二选一】，输出：
+1) 近90天需求趋势与季节性判断，并说明判断依据；
+2) 5个"竞争小、需求稳"的细分机会，每个给出：建议零售价区间、1688参考进货价、重量区间、预估毛利、退货风险；
+3) 从竞品差评里提炼3个高频痛点，以及我能做的差异化点；
+4) 上架前必须确认的合规项（目标市场）。
+用表格输出，最后给出你推荐的Top 2并说明理由。数据不确定的地方标注"需核实"，不要编造。</pre></div>
+
+  <div class="promptbox"><div class="bar"><span>指令 2 · 选品官（利润筛选与双轨定价）</span><button class="copy">复制</button></div><pre>你是我的跨境选品官。以下是我从情报官拿到的候选品清单【粘贴清单】，货源走 1688 一件代发。
+请按我的硬标准筛出5个可上品：单件进货价≤30元、重量≤500g、预估退货率≤5%、毛利率≥40%（售价减进货、物流、平台佣金后）。
+对每个入选品输出：品名、1688进货价、Temu建议供货价、Shopee建议售价、单件预估净利、物流方式建议。
+最后明确告诉我：哪几个先上A轨（Temu跑量验证），哪几个同步上B轨（Shopee做利润）。数据缺失处标注"待核实"，不要编造。</pre></div>
+
+  <div class="note info"><div class="ttl">◆ 今天的 60–90 分钟动作（按序做）</div>
+    <b>① 5 分钟 · 确认主体</b>：你手上有营业执照/个体工商户吗？这决定能开哪些店（Temu、Shopee 门槛低，速卖通要企业）。<br>
+    <b>② 20 分钟 · 跑情报官</b>：复制"指令1"，选一个你感兴趣的品类，跑一次，拿到候选清单。<br>
+    <b>③ 20 分钟 · 跑选品官</b>：把清单贴进"指令2"，筛出 5 个品。<br>
+    <b>④ 15 分钟 · 建资产</b>：把这 5 个品连同进货价/售价/毛利存成一张表——这就是你的"选品数据库"第一版。<br>
+    <b>产出</b>：第一份候选品清单 + 两段可复用的定稿指令。明天就可以拿它去开 A/B 两轨的店。
+  </div>
+
+  <h3>L2 · 筑壁垒：把每一次重复劳动沉淀成资产</h3>
+  <p>AI 工具人人都能用，<strong>工具本身不是壁垒</strong>。真正的壁垒是把你用 AI 的过程，沉淀成四类越用越强的资产——别人能抄你的品，抄不走你的系统：</p>
+  <div class="grid g4">
+    <div class="card"><h4><span class="tag t-o">资产1</span>提示词库</h4><p>把跑通的每个指令存下来、持续迭代。选品、文案、作图、客服各一套，越调越准。</p></div>
+    <div class="card"><h4><span class="tag t-b">资产2</span>选品数据库</h4><p>记录每个品的真实数据：出单价、退货率、利润、市场。这是你的独占情报，时间越久越值钱。</p></div>
+    <div class="card"><h4><span class="tag t-g">资产3</span>内容素材库</h4><p>跑出高点击的主图结构、视频钩子、话术模板，沉淀成可复用的"爆款公式"。</p></div>
+    <div class="card"><h4><span class="tag t-p">资产4</span>标准作业 SOP</h4><p>把"选品→上架→出单→复盘"固化成清单（见本手册清单章），换人也能跑，你自己更省脑。</p></div>
+  </div>
+
+  <h3>L3 · 交付情绪价值：从"卖货"升级到"卖感觉"</h3>
+  <p>这是你区别于海量铺货卖家的终极护城河。客户买的从来不只是商品功能，而是<strong>商品背后那个"被理解"的感觉</strong>。同样一个防晒帽，卖"UPF50+"是功能，卖"音乐节上自由不晒伤的松弛感"是情绪。</p>
+  <div class="grid g3">
+    <div class="card"><h4><span class="tag t-y">身份认同</span></h4><p>让商品成为买家想成为的那种人。例：环保材质 = "我是有责任感的人"。用场景图+故事化文案承载。</p></div>
+    <div class="card"><h4><span class="tag t-o">惊喜感</span></h4><p>开箱的小卡片、意想不到的赠品、包装的仪式感。用 AI 设计个性化卡片，成本几分钱，情绪拉满。</p></div>
+    <div class="card"><h4><span class="tag t-p">被照顾感</span></h4><p>贴心的售后、记住老客户、主动的使用建议。用 AI 客服做个性化跟进，让买家觉得"你在乎我"。</p></div>
+  </div>
+  <div class="note warn"><div class="ttl">▲ 情绪价值 ≠ 空洞文案</div>
+    情绪必须<b>落在具体的产物上</b>：一张有故事的图、一段戳中痛点的视频、一句手写感的卡片文案、一次超预期的售后。让 AI 批量生成这些"情绪载体"，你负责定调性和把关——这才是既 scalable 又有温度的做法。
+  </div>
+</section>
+
+<!-- 0A SELECTION -->
+<section id="selection">
+  <div class="sec-h"><div class="sec-no" style="background:linear-gradient(135deg,var(--coral),var(--purple))">Selector</div><div><h2>选品与市场决策：情绪价值赛道</h2><div class="desc">情报官已替你做完调研——选什么品类、打哪个市场、卖给谁，这一章给结论和依据</div></div></div>
+
+  <div class="note info"><div class="ttl">◆ 核心判断：情绪价值不是玄学，是范式转移</div>
+    消费逻辑正从「性价比」转向「心价比」。艾媒咨询：中国情绪消费市场 2022 年 1.63 万亿 → 2025 年 2.72 万亿，预计 2030 年破 5 万亿；<b>75.21% 青年的核心诉求是自我疗愈，只看重实用功能的仅 8.83%</b>。三大动因：治愈心情 51.2%、解压放松 50%、奖励自己 48.8%。你押注情绪价值，方向是对的。
+  </div>
+
+  <h3>① 选品总决策：一个主赛道 + 两条轨分工</h3>
+  <div class="scroll-x"><table class="tbl">
+    <tr><th>角色</th><th>品类</th><th>市场</th><th>为什么</th></tr>
+    <tr><td><span class="tag t-p">主赛道</span></td><td><b>治愈系毛绒 / 包挂</b></td><td>东南亚 B 轨 + 美国</td><td>全球毛绒 130 亿美元、70% 买家是成年人；东南亚占全球销售 60–65%，Shopee 毛绒同比 +20–25%；好拍短视频、易人格化、能社交传播</td></tr>
+    <tr><td><span class="tag t-g">跑量款</span></td><td><b>香薰 / 氛围夜灯</b></td><td>A 轨 Temu + 东南亚</td><td>TikTok Shop 东南亚官方点名机会品类；家居收纳年增 28%；有功能打底、核价好过、退货率低</td></tr>
+    <tr><td><span class="tag t-y">补充款</span></td><td>星座 / 水晶能量石</td><td>美国为主</td><td>亚马逊 2026 八大趋势之一（灵学消费），客单价高；<b>东南亚偏弱、忌绝对化功效承诺</b></td></tr>
+  </table></div>
+
+  <h3>② 三品类评分（满分 5.0）</h3>
+  <div class="scroll-x"><table class="tbl">
+    <tr><th>品类</th><th>情绪强度</th><th>东南亚适配</th><th>内容引爆</th><th>供应链</th><th>合规安全</th><th>结论</th></tr>
+    <tr><td><b>毛绒包挂</b></td><td>5.0</td><td>5.0</td><td>5.0</td><td>4.5</td><td class="hl" style="color:var(--red)">3.0</td><td><b>主推</b>，避开侵权 IP</td></tr>
+    <tr><td><b>香薰夜灯</b></td><td>4.0</td><td>4.5</td><td>4.0</td><td>4.5</td><td>4.5</td><td><b>A 轨跑量</b>，最稳</td></tr>
+    <tr><td><b>水晶星座</b></td><td>4.5</td><td>3.0</td><td>3.5</td><td>4.0</td><td style="color:var(--red)">3.0</td><td>补充，做美国</td></tr>
+  </table></div>
+
+  <h3>②B 首批 5 个候选品清单（含 1688 关键词 + 供货价测算）</h3>
+  <p>价格为 1688 公开批发行情（2026），实际以询盘为准；<b>全部满足进货≤30元、重量≤500g</b>。每个品都带情绪定位，选品时先看"能不能拍出情绪变化"。</p>
+  <div class="scroll-x"><table class="tbl">
+    <tr><th>候选品</th><th>情绪定位</th><th>1688 搜索词</th><th>进货价</th><th>两轨售价</th><th>毛利率/重量</th><th>红线</th></tr>
+    <tr><td><b>① 治愈系动物/食物毛绒包挂</b><br><span class="tag t-p">主推</span></td><td>陪伴型·社交货币</td><td>毛绒公仔挂件 原创<br>ins风毛绒包挂<br>跨境毛绒钥匙扣</td><td>¥0.9–5<br>(5–100件起订)</td><td>Shopee ₱199–299<br>Temu供货 ¥9–12</td><td><b>≈80%+</b><br>30–80g</td><td>避开 Labubu/Jellycat/动漫 IP，做原创脸</td></tr>
+    <tr><td><b>② 香薰人体感应小夜灯</b><br><span class="tag t-g">跑量</span></td><td>悦己·仪式感</td><td>香薰感应小夜灯 充电<br>LED光控小夜灯<br>跨境香薰夜灯</td><td>¥28–30(120支起)<br>简易款¥9.7</td><td>Shopee ₱499–799<br>Temu供货 ¥45–55</td><td><b>≈45–55%</b><br>115g</td><td>带锂电池，查跨境运输/3C</td></tr>
+    <tr><td><b>③ 无火香薰/扩香石礼盒</b><br><span class="tag t-o">高溢价</span></td><td>悦己·仪式感(松弛感)</td><td>无火香薰 跨境<br>扩香石礼盒<br>香薰蜡烛 大豆蜡</td><td>¥1.2–18<br>(义乌/广州)</td><td>Shopee ₱299–499<br>泰国卖溢价</td><td><b>≈60–75%</b><br>100–300g</td><td>香精等级/挥发液认证，液体查运输</td></tr>
+    <tr><td><b>④ 解压捏捏乐/发泄玩具</b><br><span class="tag t-y">流量款</span></td><td>陪伴·解压(搜索涨10倍)</td><td>捏捏乐 解压玩具<br>slow rising 慢回弹<br>发泄解压球</td><td>¥1.5–6<br>(义乌)</td><td>Shopee ₱99–199<br>Temu供货 ¥6–10</td><td><b>≈70%+</b><br>50–150g</td><td>小零件防误吞，查玩具安全标</td></tr>
+    <tr><td><b>⑤ 星座水晶/能量石手链</b><br><span class="tag t-b">补充·只做美国</span></td><td>灵学·精神寄托</td><td>天然水晶手链<br>星座能量石手串<br>月光石 手链</td><td>¥2–15</td><td>Temu美国供货 ¥15–25<br>零售 $12–25</td><td><b>≈65–80%</b><br>20–50g</td><td>只讲符号寓意，<b>禁功效承诺</b></td></tr>
+  </table></div>
+  <div class="note tip"><div class="ttl">◆ 首批测款怎么打</div>
+    <b>先上①毛绒包挂 + ②香薰夜灯</b>——一个走情绪内容、一个有功能打底。每个品拿 3–5 个不同款少量测款，跑出数据再放量。全部走 1688 一件代发，<b>前期绝不囤货</b>。真实成交价、打样费、交期以询盘为准——下面话术直接复制去问厂家。
+  </div>
+
+  <h3>②C 1688 旺旺询价话术（复制即发）</h3>
+  <div class="promptbox"><div class="bar"><span>话术 · 三问厂家筛供货商</span><button class="copy">复制</button></div><pre>你好，我做跨境电商（Temu/Shopee），想找这款【品名】长期合作，先问三个问题：
+1) 支持一件代发吗？能否贴我自己的包装/吊牌（中性包装）？
+2) 5件/10件能起订测款吗？测款后返单的阶梯价是多少？
+3) 这个款有没有侵权风险（图案/IP）？能不能提供原创款或来图定制？
+另外请发：实拍视频、重量尺寸、材质、能否48小时发货、是否支持7天无理由。
+我先小批量测款，跑得好长期返单。</pre></div>
+  <div class="note warn"><div class="ttl">▲ 选供货商的三个硬指标</div>
+    <b>回头率≥30%、好评率≥99%、48小时发货</b>。毛绒类义乌/扬州产业带最集中，香薰类义乌/广州，小夜灯类中山古镇。别只看单价最低——<b>看图是否实拍、问是否原创</b>，侵权款再便宜也不能碰。
+  </div>
+
+  <h3>③ 市场人群画像：同样的情绪价值，卖点完全不同</h3>
+  <div class="grid g2">
+    <div class="card"><h4>🇵🇭 菲律宾 <span class="tag t-g">B 轨首选</span></h4><p><b>女 72% / 男 28%</b>，24–45 岁占 86%，均龄约 25。价格敏感、冲动型，把购物当娱乐、被 KOL 种草。GMV 同比 +86.2%。<b>打法</b>：低价小件治愈 + 达人内容引爆，走量。</p></div>
+    <div class="card"><h4>🇹🇭 泰国 <span class="tag t-b">高溢价</span></h4><p>男女较均衡、女性略多，18–30 岁超 50%。品牌忠诚度高，愿为设计/颜值溢价。"悦己型社交消费"——买的是能晒、能社交的<b>社交货币</b>。<b>打法</b>：高颜值 + 故事化内容，卖溢价。</p></div>
+    <div class="card"><h4>🇮🇩 印尼 <span class="tag t-o">体量最大</span></h4><p>2.72 亿人，18–34 岁占 80%，价格敏感度 77%。女性购物频次高但客单低，男性频次低但客单高。穆斯林占 90%+。<b>打法</b>：走量＋性价比，<b>必须先过清真（Halal）合规</b>。</p></div>
+    <div class="card"><h4>🇺🇸 美国 <span class="tag t-p">A 轨 Temu</span></h4><p>成年人家庭贡献 55% 玩具销售额，Jellycat 客均 27 岁，Kidult 文化盛行。价格弹性低，44% 消费者每周买"小奖励"（约 $30/月）。<b>打法</b>：成年人微奢——疗愈玩偶、香氛、盲盒，客单可到 $50+。</p></div>
+  </div>
+  <div class="note tip"><div class="ttl">◆ 一句话选市场</div>
+    快速起量＋内容引爆 → <b>菲律宾</b>；卖溢价＋社交属性 → <b>泰国</b>；走量＋性价比 → <b>印尼</b>（先过清真）；高客单微奢 → <b>美国</b>（走 Temu 全托管）。东南亚整体 7 亿人口、年龄中位数 30.9 岁、52.8% 城镇化，是年轻消费基本盘。
+  </div>
+
+  <h3>④ 合规红线（情绪价值品类特有）</h3>
+  <div class="note warn"><div class="ttl">▲ 这三条踩了就前功尽弃</div>
+    <b>① IP 侵权</b>：毛绒/包挂绝不能仿 Labubu、Jellycat、迪士尼等 IP，必须做原创设计（圆钝造型＋马卡龙配色＋独特表情），否则下架＋索赔。<br>
+    <b>② 清真合规</b>：印尼/马来穆斯林人口占比高，含动物源成分或接触食品场景的产品须查 Halal 要求。<br>
+    <b>③ 功效承诺</b>：水晶/星座类只能讲"情绪寄托、符号寓意"，<b>不能说招财、治病、改运</b>等绝对化功效。
+  </div>
+
+  <h3>⑤ 交给你复用的「选品决策指令」</h3>
+  <p>以后要扩品类，把这段喂给情报官，它按同一套标准帮你筛，不用每次重新想：</p>
+  <div class="promptbox"><div class="bar"><span>PROMPT · 情绪价值选品决策</span><button class="copy">复制</button></div><pre>我要做一个跨境情绪价值品类，平台【Temu全托管 A轨 / Shopee东南亚 B轨】，目标市场【菲律宾/泰国/美国】。
+请按以下框架推荐5个候选品，并给出最终Top1：
+1) 情绪价值类型：属于陪伴型/悦己型/仪式感/社交货币 哪一类？能否被人格化、被晒出来？
+2) 内容引爆力：能否用15秒短视频直观展示"前后的情绪变化"？
+3) 目标人群：这个市场的性别比例、主力年龄、消费能力、愿为哪类情绪买单？
+4) 硬指标：进货价≤30元、重量≤500g、退货率≤5%、毛利率≥40%。
+5) 合规红线：是否涉IP侵权、清真认证、功效承诺、欧盟EPR/欧代？
+最后给出Top1及理由，并写一句"情绪价值主张"（不是功能，是买家买后获得的那个感觉）。
+数据不确定处标注"需核实"，不要编造。</pre></div>
+</section>
+
+<!-- 0B EXECUTION -->
+<section id="execution">
+  <div class="sec-h"><div class="sec-no" style="background:linear-gradient(135deg,var(--green),var(--blue))">▶</div><div><h2>双轨并行：30 天逐日执行表</h2><div class="desc">A 轨买确定性（出单），B 轨买未来（利润+沉淀）——照着打勾推进</div></div></div>
+
+  <div class="note info"><div class="ttl">◆ 并行三原则</div>
+    <b>① 精力错峰</b>：前期 70% 给 A 轨（出单快、建信心），稳定后倒过来压 B 轨。<br>
+    <b>② 一次选品两轨复用</b>：同一批货、同一套 AI 素材，别给两平台各选一批。<br>
+    <b>③ 合规看水位差</b>：B 轨自运营卖欧盟，欧代/EPR 是你自己的责任，搬品前先查合规。
+  </div>
+
+  <h3>第 1 周 · 搭架子 + 双轨开店</h3>
+  <div class="checks" id="ckw1">
+    <label class="chk"><input type="checkbox">搭 L1 架子：建好 6 个 AI 岗位的提示词（用第 6 章模板改）</label>
+    <label class="chk"><input type="checkbox">备齐主体资料与收款账户（营业执照/身份证/万里汇）</label>
+    <label class="chk"><input type="checkbox"><b>A 轨</b>：开 Temu 全托管店（保证金常见 ¥1000，另备寄样/头程/包材共约 ¥1500 现金，非免费），熟悉核价流程</label>
+    <label class="chk"><input type="checkbox"><b>B 轨</b>：开 TikTok Shop 东南亚店（个体户满 14 天、免流水免邀请码；Shopee 新店低门槛可作备选）</label>
+    <label class="chk"><input type="checkbox">用选品官筛出<b>第一批 5 个候选品</b>（两轨共用）</label>
+    <label class="chk"><input type="checkbox">建 4 类资产文件夹：提示词库/选品表/素材库/SOP</label>
+  </div>
+
+  <h3>第 2 周 · A 轨出单验证，B 轨上架测款</h3>
+  <div class="checks" id="ckw2">
+    <label class="chk"><input type="checkbox"><b>A 轨</b>：按竞争力报价上架，供货到国内仓，跑第一单</label>
+    <label class="chk"><input type="checkbox"><b>A 轨</b>：记录每单的核价、出单速度、利润——这是选品数据</label>
+    <label class="chk"><input type="checkbox"><b>B 轨</b>：用 AI 内容官把同一批品做成主图+短视频，上架 20–50 款</label>
+    <label class="chk"><input type="checkbox"><b>B 轨</b>：客服官上线，上传话术库，多语自动回复</label>
+    <label class="chk"><input type="checkbox">把 A 轨跑出的爆品标记，作为 B 轨重点</label>
+  </div>
+
+  <h3>第 3 周 · 数据筛选，爆品迁移</h3>
+  <div class="checks" id="ckw3">
+    <label class="chk"><input type="checkbox">数据官出周报：A 轨看核价通过率/出单量，B 轨看点击率/转化率</label>
+    <label class="chk"><input type="checkbox">三段式决策：<b>出单且盈利→加资源；有点击没转化→改价/详情；无数据→换</b></label>
+    <label class="chk"><input type="checkbox">把 A 轨验证的 2–3 个爆品，在 B 轨用情绪价值打法重做内容</label>
+    <label class="chk"><input type="checkbox">沉淀：把本周跑通的指令存进提示词库</label>
+  </div>
+
+  <h3>第 4 周 · A 轨稳现金流，B 轨聚焦放大</h3>
+  <div class="checks" id="ckw4">
+    <label class="chk"><input type="checkbox"><b>A 轨</b>：稳定供货，保证核价与发货时效，维持现金流</label>
+    <label class="chk"><input type="checkbox"><b>B 轨</b>：把资源压在跑出的爆品上，AI 批量产素材 A/B 测</label>
+    <label class="chk"><input type="checkbox">合规补齐：卖欧盟的品确认欧代 + 包装 EPR 已办（见合规章）</label>
+    <label class="chk"><input type="checkbox">算全链路利润，确认毛利为正再放量</label>
+    <label class="chk"><input type="checkbox">复盘：更新 4 类资产，形成可复制的作战 SOP</label>
+  </div>
+
+  <div class="note tip"><div class="ttl">◆ 30 天终点应该拿到什么</div>
+    不是"赚了多少钱"，而是：<b>① 一条亲手跑通的出单→回款链路；② 一套越用越强的 AI 系统（4 类资产）；③ 2–3 个被数据验证的爆品；④ 一种能持续交付情绪价值的能力</b>。这四样，才是你的核心竞争力。
+  </div>
+</section>
+
+<!-- 1 STRATEGY -->
+<section id="strategy">
+  <div class="sec-h"><div class="sec-no">01</div><div><h2>先看清全局：为什么现在是小白的窗口期</h2><div class="desc">读懂这页，你已经超过一半还在观望的人</div></div></div>
+
+  <div class="grid g3">
+    <div class="card"><h4><span class="tag t-g">机会</span>门槛被 AI 打平了</h4><p>过去做跨境要过四关：外语、美工、运营、时差客服。现在这四关都有成熟的 AI 补位——<strong>中文写卖点，AI 出多语言 Listing；一张白底图，AI 生成场景图与短视频；7×24 小时由 AI 接待</strong>。</p></div>
+    <div class="card"><h4><span class="tag t-b">基座</span>阿里的全链路闭环</h4><p>阿里生态把「货源—平台—物流—收款」凑齐了：<strong>1688</strong> 供货、<strong>速卖通/国际站</strong> 卖货、<strong>菜鸟</strong>履约、<strong>万里汇 WorldFirst</strong> 收款。你只需在这条链路上做选择题。</p></div>
+    <div class="card"><h4><span class="tag t-o">模式</span>零库存也能起步</h4><p>用 <strong>1688 跨境专供 + 一件代发</strong>，卖出再采购，不压货；或走 <strong>速卖通全托管</strong>，你只管供货，定价、推广、售后都交给平台——这是小白最短的起跑线。</p></div>
+  </div>
+
+  <h3>整条链路，一张图看懂</h3>
+  <div class="flow">
+    <div class="node">1688 跨境专供<small>找源头货 / 一件代发</small></div><span class="fa">→</span>
+    <div class="node">AI 加工<small>选品·作图·文案·翻译</small></div><span class="fa">→</span>
+    <div class="node">速卖通 / 国际站<small>上架 · 定价 · 获客</small></div><span class="fa">→</span>
+    <div class="node">AI 接待<small>7×24 多语客服</small></div><span class="fa">→</span>
+    <div class="node">出单<small>平台代发 / 你推单</small></div><span class="fa">→</span>
+    <div class="node">菜鸟物流<small>跨境履约</small></div><span class="fa">→</span>
+    <div class="node">万里汇<small>收款结汇</small></div><span class="fa">→</span>
+    <div class="node">数据复盘<small>放大爆款</small></div>
+  </div>
+
+  <div class="note tip"><div class="ttl">◆ 一句话战略结论</div>
+    小白最快路径：<b>速卖通「全托管」起步</b>（运营压力最小、平台管定价推广售后）＋ <b>1688 跨境专供供货</b>（零库存）＋ <b>AI 贯穿选品/素材/客服</b>。想沉淀自己的品牌和定价权时，再升级到 <b>POP 自运营</b>。有工厂/货源的，直接上 <b>阿里国际站</b> 用 AI 生意助手做 B2B 批发。
+  </div>
+
+  <div class="note info"><div class="ttl">◆ 概念澄清：什么是"全托管"？和你的 TikTok 东南亚店有什么关系</div>
+    <b>全托管 = 你从"卖家"变"供货商"</b>：你只提报商品、寄样、报价，按平台采购单把货送到国内集货仓；<b>定价/上架/内容/流量/直播/跨境物流/清关/客服/售后全由平台接手</b>，按供货价与你结算。对应的是 <b>POP 自运营</b>（自己定价、做内容、发货、售后，定价权与利润上限在自己手里）。2026 年 4 月全托管还上线了 <b>JIT 按需发货</b>（接单后再发、虚拟入仓、不压库存）。<br>
+    <b class="hl">关键（官方《东南亚经营模式POP说明》）：东南亚跨境站点全部为自运营 POP，没有全托管、没有半托管、没有品牌托管</b>——你在东南亚店后台/课程看到的"全托管"入口不在跨境站点。你的越南店走 POP 就对了，不用切；你的护城河是情绪价值内容，正需要 POP 的定价权+内容权，全托管会拿走这些且不给用户沉淀。真要碰全托管，那是中东/欧美等站点的另一条入驻路径。
+  </div>
+</section>
+
+<!-- 2 PATH -->
+<section id="path">
+  <div class="sec-h"><div class="sec-no">02</div><div><h2>路径选择：阿里三张牌，你该打哪张</h2><div class="desc">选错模式比选错品更致命——这一步决定后面所有动作</div></div></div>
+
+  <div class="scroll-x"><table class="tbl">
+    <tr><th style="width:130px">模式</th><th>适合谁</th><th>你负责</th><th>平台负责</th><th>费用结构（2026）</th><th>小白推荐度</th></tr>
+    <tr><td><b>速卖通全托管</b><br><span class="tag t-g">最省力</span></td><td>源头厂 / 供货型卖家 / 纯小白</td><td>供货、发货到国内仓、保证品质</td><td><b>定价、海外推广、履约、售后全包</b></td><td>保证金约 1 万；<b>无成交佣金</b>，按供货额收服务费</td><td><span class="hl-g">★★★★★ 首选起步</span></td></tr>
+    <tr><td><b>速卖通 POP 自运营</b><br><span class="tag t-b">最自由</span></td><td>想做品牌、掌控定价、有团队/时间</td><td>选品、上架、定价、推广、客服、售后</td><td>平台流量、交易担保、规则仲裁</td><td>保证金普通类目约 1 万；佣金约 <b>5%–8%</b> + 交易手续费 2.5%</td><td><span class="hl">★★★★ 进阶</span></td></tr>
+    <tr><td><b>速卖通半托管</b><br><span class="tag t-y">折中</span></td><td>有海外仓/想保自主权</td><td>选品+备货+定价（部分）</td><td>推广、履约部分环节</td><td>佣金约 3%–6%（按类目）</td><td><span class="hl">★★★</span></td></tr>
+    <tr><td><b>阿里国际站 B2B</b><br><span class="tag t-p">客单高</span></td><td>工厂 / 有货源 / 想做批发生意</td><td>发品、报价、跟询盘</td><td>AI 生意助手代劳发品/接待/营销</td><td>会员年费制（以招商为准）</td><td><span class="hl">★★★★ 有货源首选</span></td></tr>
+  </table></div>
+
+  <h3>30 秒决策：对号入座</h3>
+  <div class="decision">
+    <div class="drow"><div class="dnode"><b>你手里有工厂 / 稳定货源吗？</b><small>能拿到一手价、能扛批量订单</small></div><div class="arrow">→</div><div class="dnode rec"><b>有 → 阿里国际站 + AI 生意助手</b><small>做 B2B 批发，客单价高；AI 帮你 60 秒发品、7×24 接待全球买家</small></div></div>
+    <div class="drow"><div class="dnode"><b>你是纯小白、想最快跑通、不想操心运营？</b><small>没货源、不想投入推广费</small></div><div class="arrow">→</div><div class="dnode rec"><b>是 → 1688 供货 + 速卖通全托管</b><small>最短起跑线：你只管选品供货，其余平台包办</small></div></div>
+    <div class="drow"><div class="dnode"><b>你想长期做自己的品牌、掌控价格和客户？</b><small>愿意学推广、做内容</small></div><div class="arrow">→</div><div class="dnode"><b>是 → 速卖通 POP + 1688 一件代发</b><small>零库存起步，边卖边建店，AI 补位美工/文案/客服</small></div></div>
+    <div class="drow"><div class="dnode"><b>主攻东南亚市场？</b><small>Shopee / Lazada 更强势</small></div><div class="arrow">→</div><div class="dnode"><b>可用 1688 供货，但平台换成本地强势平台</b><small>本手册的选品/AI/合规方法通用，仅平台入口不同</small></div></div>
+  </div>
+
+  <div class="note info"><div class="ttl">◆ 为什么推荐「全托管」作为起点</div>
+    它把跨境最难的三件事——<b>海外推广、定价、售后</b>——从你肩上拿走了。小白最容易死在「投了广告没转化」和「客服响应不过来」，全托管恰好绕开这两个坑。代价是利润较薄、不沉淀客户；等你跑通流程、看清哪个品能卖，再迁到 POP 自运营放大，是风险最低的升级路径。
+  </div>
+</section>
+
+<!-- 3 ROADMAP -->
+<section id="roadmap">
+  <div class="sec-h"><div class="sec-no">03</div><div><h2>30 天作战地图：从 0 到首单</h2><div class="desc">五个阶段，每阶段都有明确产出物，不空转</div></div></div>
+
+  <div class="tl">
+    <div class="phase"><div class="pt">P0</div><div class="days">DAY 1–3 · 认知与决策</div><h4>定方向、备材料</h4>
+      <div class="box"><ul>
+        <li>选路径：用上一页决策树，锁定 <b>1 个模式 + 1 个主营类目</b>（建议轻小件：饰品 / 手机配件 / 家居小百货 / 美妆工具）</li>
+        <li>注册主体：准备<b>营业执照（企业或个体工商户）、法人身份证、支付宝</b>；经营范围最好含「互联网销售 / 货物进出口」；新执照建议满 14 天再提交</li>
+        <li>备齐“干净”的注册物料：全新邮箱 + 手机号（未注册过阿里系）、法人实名支付宝</li>
+        <li>建 AI 工作台：ChatGPT/Claude、DeepL、即梦/通义万相、Google Trends</li>
+      </ul><div class="out">✓ 产出：选定模式 + 主体资料包 + AI 工具账号</div></div>
+    </div>
+
+    <div class="phase"><div class="pt">P1</div><div class="days">DAY 4–10 · 入驻开店</div><h4>把店铺开出来</h4>
+      <div class="box"><ul>
+        <li>走官方入驻通道注册账号，选择「中国内地卖家」通道，用全新邮箱注册</li>
+        <li>提交主体认证：营业执照、法人信息须与执照<b>一字不差</b>，完成支付宝人脸核验</li>
+        <li>选经营模式与主营类目（<b>一次选准</b>，跨大类要重新审核），缴纳类目保证金</li>
+        <li>审核期（普通 1–3 工作日 / 管控类目 3–5 工作日）别空着：整理素材、研究竞品</li>
+        <li>激活后先做三件事：<b>配物流模板 → 写售后政策 → 绑定收款账户（万里汇）</b></li>
+      </ul><div class="out">✓ 产出：审核通过的店铺 + 物流/收款配置</div></div>
+    </div>
+
+    <div class="phase"><div class="pt">P2</div><div class="days">DAY 11–17 · 货源与选品</div><h4>找到能赚钱的品</h4>
+      <div class="box"><ul>
+        <li>1688 →「一件代发」→ 勾选<b>跨境专供/全球严选</b>；用「遨虾」AI 找同款、看爆款预测</li>
+        <li>三道筛子：<b>利润够（售价≈进价×2.5–3.5）、轻小（&lt;100g）、售后低（&lt;5%）</b></li>
+        <li>旺旺三问厂家：支持一件代发？支持电子面单？库存能实时同步？三个都“是”才合作</li>
+        <li>拿样 1–2 件测试质量、包装、发货时效</li>
+        <li>AI 加工素材：白底图 → 场景图/主图，中文卖点 → 多语言 Listing</li>
+      </ul><div class="out">✓ 产出：3–5 家靠谱供应商 + 20–50 款候选商品素材包</div></div>
+    </div>
+
+    <div class="phase"><div class="pt">P3</div><div class="days">DAY 18–24 · 上架与首单</div><h4>跑通第一个闭环</h4>
+      <div class="box"><ul>
+        <li>首批上架 <b>20–50 款</b>有供应链优势、低售后的商品；主图/标题/详情页必须二次优化，别原样搬运</li>
+        <li>新店冷启动小预算测款，盯四个数：<b>点击率、转化率、物流时效、退款率</b></li>
+        <li>开 AI 客服：上传话术库（物流、退换货、规格），多语言 7×24 自动回复</li>
+        <li>出单后 1688 一键推单 / 代发，物流单号自动回传</li>
+      </ul><div class="out">✓ 产出：首批在售商品 + 首单 + 首份数据表</div></div>
+    </div>
+
+    <div class="phase"><div class="pt">P4</div><div class="days">DAY 25–30 · 优化与放大</div><h4>把能卖的款压上去</h4>
+      <div class="box"><ul>
+        <li>两周数据出来后：<b>出单且毛利为正的款加大资源；有点击没转化的改价格/详情；完全没数据的果断换</b></li>
+        <li>AI 批量生短视频素材 + A/B 测主图，跑出高点击结构就复制</li>
+        <li>核算真实利润（扣佣金/物流/汇损/退货），毛利为正才放量</li>
+        <li>补齐合规：欧代（GPSR）、包装 EPR（PPWR）——卖欧盟必做，见第 8 章</li>
+      </ul><div class="out">✓ 产出：1–3 个潜力爆款 + 可复制的运营 SOP</div></div>
+    </div>
+  </div>
+
+  <div class="note warn"><div class="ttl">▲ 节奏提醒</div>
+    前三个月：第 1 个月跑通发布流程、打磨主图详情；第 2 个月小批量测试渠道时效和包装强度；第 3 个月才谈放量。<b>千万别看到有单就猛加库存</b>——包装扛不住长途、时效与承诺不符，纠错成本比测试期高一个量级。
+  </div>
+</section>
+
+<!-- 4 ACTION -->
+<section id="action">
+  <div class="sec-h"><div class="sec-no">04</div><div><h2>保姆级分步实操：照着点就行</h2><div class="desc">每个步骤给出具体路径与判断标准</div></div></div>
+
+  <h3>A · 开店入驻（对应 P1）</h3>
+  <div class="step"><div class="sh"><div class="sn">1</div><h4>注册账号 + 主体认证</h4></div>
+    <ul>
+      <li>从<b>速卖通卖家中心官方入驻页</b>进入，切勿用第三方链接，防钓鱼。</li>
+      <li>用全新邮箱/手机号注册 → 选「中国内地卖家入驻通道」。</li>
+      <li>进入「账号与认证 → 我的申请」启动主体审核；企业或个体工商户均可，<b>个人无法开店</b>。</li>
+      <li>填写统一社会信用代码、注册地址、法人信息，<b>与营业执照完全一致</b>；上传清晰彩色原件（四角完整，别用倾斜手机照）。</li>
+      <li>支付宝人脸核验，审核 1–3 个工作日（管控类目 3–5 天）。</li>
+    </ul>
+    <div class="path">常见退回原因：<b>执照经营范围与类目不符</b> / 法人证件临近有效期 / 手机号非本人实名 / 新执照注册太短</div>
+  </div>
+
+  <div class="step"><div class="sh"><div class="sn">2</div><h4>选模式、选类目、缴保证金</h4></div>
+    <ul>
+      <li>模式（全托管 / 半托管 / POP 自运营 / 海外托管）权责差别大，<b>选定后更改要走退出流程</b>，动手前想清楚。</li>
+      <li>类目一次选准，跨大类调整要重走资质审核。</li>
+      <li>保证金：绝大多数普通类目约 <b>1 万元</b>；3C、假发、大家电等可到 1.5–5 万；多类目按最高一档，不叠加。合规退店可退。</li>
+      <li>做 Choice 频道的，另有约 2 万元频道保证金（消费者先行赔付）。</li>
+      <li>收款账户主体<b>最好与营业执照一致</b>，用他人代收会在结算卡住。</li>
+    </ul>
+  </div>
+
+  <h3>B · 货源与选品（对应 P2）</h3>
+  <div class="step"><div class="sh"><div class="sn">3</div><h4>1688 跨境专供选品</h4></div>
+    <div class="path">电脑端：1688 官网 → 顶部「一件代发」→ 筛选<b>「跨境专供」</b>｜手机端：App 首页 → 一件代发 → 跨境专供</div>
+    <ul>
+      <li>优先标签：<b>跨境专供 / 全球严选 / 实力商家 / 源头工厂 / 新品</b>。全球严选硬指标：48h 内发货、评分≥4.8、库存深度达标。</li>
+      <li>用「搜索人气 ÷ 在线商品数 &gt; 0.5」找供需错配的缝隙词，别只盯红海搜索热度。</li>
+      <li>跨境 AI 智能体<b>「遨虾 AlphaShop」</b>：上传热销图/粘贴链接 → 一键找同款 + 市场调研 + 垄断系数 + 利润分析。</li>
+      <li>三道筛子：利润（进价 8 元至少卖 25 元以上）、轻小（100g 内优先）、售后（退货率低于 5%）。</li>
+      <li>避开：大件、易碎、液体、带电、食品、品牌仿品、服装（尺码退货率 20%+）。</li>
+    </ul>
+    <div class="path">旺旺三问厂家：① 支持一件代发吗？② 支持电子面单吗？③ 库存能实时同步吗？——三个都“是”才合格</div>
+  </div>
+
+  <div class="step"><div class="sh"><div class="sn">4</div><h4>AI 加工素材（不会英语/美工也能做）</h4></div>
+    <ul>
+      <li><b>作图：</b>白底图丢进即梦/通义万相/Midjourney 生成海外场景图；Remove.bg 批量抠图换背景；Canva 批量改尺寸。</li>
+      <li><b>文案：</b>把产品参数 + 竞品卖点喂给 ChatGPT/Claude，按平台模板生成标题、五点描述、场景化卖点。</li>
+      <li><b>翻译本地化：</b>DeepL 翻德语/法语/西语等，再让大模型按目标市场表达习惯改写；<b>本地化 ≠ 直译</b>。</li>
+      <li><b>视频：</b>可灵/剪映把静态图做成 15–30 秒带货短视频；HeyGen 数字人做多语言讲解。</li>
+      <li><b>二次加工必做：</b>去水印、删供应商联系方式、改主图顺序、加长尾关键词——否则判重复商品降权。</li>
+    </ul>
+    <div class="note danger" style="margin:12px 0 0"><div class="ttl">✕ AI 出的内容必须人工终审</div>AI 可能把颜色调得过于鲜艳、文案用了目标市场忌讳的词。让 AI 出初稿、你做最终审核——<b>你是老板，它是助理</b>。</div>
+  </div>
+
+  <h3>C · 上架与出单（对应 P3）</h3>
+  <div class="step"><div class="sh"><div class="sn">5</div><h4>上架 + 冷启动 + 推单发货</h4></div>
+    <ul>
+      <li>首批 20–50 款，别一上来铺几百款——铺得越散越看不出哪个有潜力。</li>
+      <li>运费模板<b>按国家分开设</b>，别一个模板套全球（要么吓走买家，要么自己贴运费）。</li>
+      <li>售后政策写清退换货规则、发货时效——模糊表述在纠纷时对你不利。</li>
+      <li>出单后：全托管按平台供货流程发货；一件代发用 1688「代发推单」线上化流转，单号自动回传。</li>
+      <li>AI 客服上线：上传物流/售后/规格话术库，多语言自动回复，高意向询盘标记后人工跟进。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 AI MATRIX -->
+<section id="ai">
+  <div class="sec-h"><div class="sec-no">05</div><div><h2>AI 工具矩阵：一个人顶一个团队</h2><div class="desc">按环节抄工具，入门档月成本可压到 0–50 美元</div></div></div>
+
+  <div class="scroll-x"><table class="tbl">
+    <tr><th style="width:120px">环节</th><th>AI 能干什么</th><th>推荐工具（新手优先中文友好）</th><th>提效</th></tr>
+    <tr><td><b>选品调研</b></td><td>抓趋势、拆竞品、挖差评痛点、测算利润</td><td>1688「遨虾」、ChatGPT + Google Trends、Sorftime、Perplexity/秘塔 AI</td><td><span class="hl-g">3天→1小时</span></td></tr>
+    <tr><td><b>采集刊登</b></td><td>从 1688/拼多多抓商品→AI翻译改图→一键上架 TikTok Shop</td><td><b>店小秘</b>（TikTok 1 店终身免费）、妙手（免费2店/每店每日10款）、货叮咚、芒果店长、ShipBoss</td><td><span class="hl-g">手动上架→批量刊登</span></td></tr>
+    <tr><td><b>Listing 文案</b></td><td>多语种标题/五点/描述、埋长尾词</td><td>ChatGPT / Claude / Gemini、DeepL、卖家精灵 AI</td><td><span class="hl-g">数倍</span></td></tr>
+    <tr><td><b>图片素材</b></td><td>白底图转场景图、抠图、批量改尺寸</td><td>即梦 AI、通义万相、Midjourney、Canva AI、Remove.bg</td><td><span class="hl-g">500元/张→0.5元</span></td></tr>
+    <tr><td><b>短视频</b></td><td>静态图转带货视频、多语配音字幕</td><td>可灵 AI、剪映/CapCut、Runway、HeyGen 数字人、Rask AI</td><td><span class="hl-g">单人日产20+</span></td></tr>
+    <tr><td><b>翻译本地化</b></td><td>按市场习惯改写、避开文化禁忌</td><td>DeepL、沉浸式翻译插件、大模型本地化指令</td><td><span class="hl-g">即时</span></td></tr>
+    <tr><td><b>客服接待</b></td><td>7×24 多语回复、物流/退换货自动答</td><td>平台自带 AI、Chatbase、Tidio、Zendesk AI</td><td><span class="hl-g">4小时→30秒</span></td></tr>
+    <tr><td><b>广告优化</b></td><td>自动调价、筛低效词、素材迭代</td><td>平台内置 AI 广告助手、Perpetua、ChatGPT 分析</td><td><span class="hl-g">ACOS 可控</span></td></tr>
+    <tr><td><b>数据复盘</b></td><td>看板、周报摘要、异常预警</td><td>生意参谋、Julius AI / Rows、BI + ChatGPT</td><td><span class="hl-g">周报自动生成</span></td></tr>
+  </table></div>
+
+  <div class="note tip"><div class="ttl">◆ 阿里生态里现成的 AI（不用额外买）</div>
+    <b>国际站「AI 生意助手」</b>已把四个环节做成四个 Agent：<span class="hl">商品助手</span>（60 秒发品、多语言详情、动态标题，官方测试曝光转化率最高 +11%）、<span class="hl">营销助手</span>（AI SEO、图/视频生成、智能投放）、<span class="hl">接待助手</span>（7×24 跨时区接待、买家背调、RFQ 报价初稿）、<span class="hl">风险顾问</span>（目的国法规、禁运、侵权预警）。有工厂货源的，这套是官方白送的能力，务必用满。
+  </div>
+
+  <div class="note info"><div class="ttl">◆ 采集刊登 ERP 免费版对比（2026/12 核实，从 1688/拼多多抓货上架 TikTok）</div>
+    这就是"打开插件/客户端、抓商品同步上架"的那类工具，单店起步<b>免费版就够</b>：<br>
+    · <b>店小秘</b>（首选，TikTok 官方合作服务商）：<b>1 个 TikTok 店终身免费、不限采集上架数</b>，1688/拼多多采集＋AI 翻译修图＋刊登，上手最简单；单平台限 1 店，深度功能付费。<br>
+    · <b>妙手 ERP</b>（东南亚强、官方 ISV）：免费 2 店、订单不限，采集→翻译→多国发布全免费；每店每日刊登上限 10 款、图片空间 300MB。<br>
+    · <b>货叮咚</b>（拼多多采集强）：AI 类目匹配/文字翻译/抠图/基础视频成片永久免费，定价模板自动算利润；图片翻译收费。<br>
+    · <b>芒果店长 / ShipBoss</b>：轻量、东南亚小语种，芒果免费绑 5 店，ShipBoss 不限店/单＋AI 一键美化主图/文案/违禁词检测；AI 文案是"及格线"需人工加场景。
+  </div>
+
+  <div class="note warn"><div class="ttl">▲ 免费≠无坑：两个必须知道的风险</div>
+    ① <b>直接搬 1688/拼多多的图和文案容易侵权/触发违禁词被下架</b>——采集后必须过 AI 改图＋违禁词检测，别原样刊登；② 免费版都对<b>店铺数/每日刊登量</b>有限制，够你单店跑通，但要提前看清。
+  </div>
+
+  <div class="note tip"><div class="ttl">◆ 指挥官打法</div>
+    先用<b>店小秘免费版</b>跑通"采集→翻译→刊登"这一条，把重复劳动交给工具；你的毛绒包挂卖的是<b>情绪价值</b>，AI 文案务必人工加场景化描述（这是 AI 做不到的 90 分）。再叠 <b>ShipBoss / 平台 Symphony</b> 做图和视频。<b>别把"能上架"当"能出单"</b>——内容才是你的壁垒。
+  </div>
+
+  <div class="note warn"><div class="ttl">▲ 别一次买十个工具</div>
+    最大坑是「买齐了工具却一个都用不好」。新手先锁定三件套：<b>1 个大模型（写文案）+ 1 个翻译（DeepL）+ 1 个作图（即梦/通义）</b>，跑通全流程后再按需加。
+  </div>
+</section>
+
+<!-- 6 PROMPTS -->
+<section id="prompt">
+  <div class="sec-h"><div class="sec-no">06</div><div><h2>可直接复制的 AI 提示词模板</h2><div class="desc">把【】里的内容换成你的信息，粘贴即用</div></div></div>
+
+  <div class="grid g2">
+    <div>
+      <h3 style="margin-top:8px">选品调研</h3>
+      <div class="promptbox"><div class="bar"><span>PROMPT · 蓝海选品分析</span><button class="copy">复制</button></div><pre>你是资深跨境电商选品分析师。目标市场：【美国】，
+平台：【速卖通】，预算：【单品进货价≤30元】，
+品类方向：【手机配件】。
+请输出：1) 该品类当前需求趋势与季节性；
+2) 3个竞争小、需求稳的细分机会；
+3) 每个机会的预计售价区间、毛利空间、
+   物流重量区间、退货风险；
+4) 常见差评痛点与可做差异化的点；
+5) 需要哪些合规认证。用表格呈现。</pre></div>
+
+      <h3>Listing 文案</h3>
+      <div class="promptbox"><div class="bar"><span>PROMPT · 多语言 Listing</span><button class="copy">复制</button></div><pre>为以下产品写速卖通英文 Listing。
+产品：【便携折叠防晒帽，UPF50+，透气网眼，
+可调节搭扣，可定制logo】
+卖点：【轻、可折叠、防紫外线、多场景】
+目标买家：【欧美户外/音乐节人群】
+要求：1) 1个突出核心关键词的标题(≤128字符)；
+2) 5条五点描述，每条以大写短语开头；
+3) 埋入长尾词 bucket hat、custom trucker hat；
+4) 语气专业但口语化，避免夸大宣传；
+5) 附德语、法语、西语本地化版本(非直译)。</pre></div>
+    </div>
+
+    <div>
+      <h3 style="margin-top:8px">场景图 / 主图</h3>
+      <div class="promptbox"><div class="bar"><span>PROMPT · 商品场景图</span><button class="copy">复制</button></div><pre>Product photography of 【a foldable UPF50+
+sun hat】, placed in 【a sunny outdoor music
+festival setting】, natural daylight, clean
+minimalist background, high detail fabric
+texture, commercial e-commerce main image,
+centered composition, 4:3 aspect ratio,
+no text, no watermark, photorealistic.</pre></div>
+
+      <h3>客服话术库</h3>
+      <div class="promptbox"><div class="bar"><span>PROMPT · 多语客服模板</span><button class="copy">复制</button></div><pre>为跨境店铺写多语言客服回复模板，
+ languages：【英语、西班牙语、法语】，
+场景：1) 物流到哪了；2) 如何退货；
+3) 尺寸/规格咨询；4) 催发货；
+5) 差评安抚。要求语气礼貌、简洁，
+每条附中文对照，方便我审核后录入 AI 客服知识库。</pre></div>
+
+      <h3>数据复盘周报</h3>
+      <div class="promptbox"><div class="bar"><span>PROMPT · 周报分析</span><button class="copy">复制</button></div><pre>以下是我本周店铺数据【粘贴数据】。
+请：1) 计算点击率、转化率、退款率环比变化；
+2) 找出表现最好和最差的3个SKU并分析原因；
+3) 指出点击高转化低的商品可能卡在哪；
+4) 给出下周3条可执行优化建议；
+5) 用简洁表格+要点呈现，别写空话。</pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 COST -->
+<section id="cost">
+  <div class="sec-h"><div class="sec-no">07</div><div><h2>算清这笔账：成本与利润</h2><div class="desc">别只看毛利——跨境的钱容易被物流和退货吃掉</div></div></div>
+
+  <div class="grid g2">
+    <div class="card"><h4><span class="tag t-o">开店成本</span>要准备多少钱</h4>
+      <div class="scroll-x"><table class="tbl" style="margin:6px 0">
+        <tr><th>项目</th><th>金额</th><th>说明</th></tr>
+        <tr><td>入驻/年费</td><td><b>0 元</b></td><td>速卖通免注册费、无固定年费</td></tr>
+        <tr><td>类目保证金</td><td>约 1 万起</td><td>普通类目；高风险 1.5–5 万；可退</td></tr>
+        <tr><td>Choice 频道保证金</td><td>约 2 万</td><td>接入该频道另缴，先行赔付</td></tr>
+        <tr><td>平台佣金</td><td>5%–8%</td><td>POP 自运营；全托管无佣金</td></tr>
+        <tr><td>交易手续费</td><td>2.5%</td><td>按成交额计</td></tr>
+        <tr><td>AI 工具</td><td>0–50 美元/月</td><td>入门档，先用免费额度</td></tr>
+      </table></div>
+      <p class="muted" style="font-size:12.5px">口径为公开概括，具体以卖家后台当期显示为准。</p>
+    </div>
+
+    <div class="card"><h4><span class="tag t-g">利润公式</span>一单到底赚多少</h4>
+      <div class="path" style="margin-top:6px">净利润 = 售价 × 汇率 − 进货价 − 跨境物流费 − 平台佣金(8%–15%) − 汇损(2%–3%) − 退货损耗(5%–10%)</div>
+      <p style="font-size:14px"><b>案例：</b>一条项链 1688 进价 8 元，速卖通售价 4.99 美元（汇率 7.2 ≈ 36 元）；扣物流 12 元、佣金 5 元、汇损 1 元、退货损耗 2 元，<b class="hl-g">净利润约 8 元</b>，利润率约 100%。</p>
+      <p style="font-size:14px">但<b>退货率一旦超过 10%，利润就被吃光</b>。所以退货率是跨境铺货的生命线，选品时就要预判。</p>
+    </div>
+  </div>
+
+  <div class="note danger"><div class="ttl">✕ 最容易被低估的隐形成本</div>
+    回款周期的<b>资金占用</b>、前期备货和推广的<b>启动资金</b>、库存积压/断货、包装扛不住运输的售后损耗。<b>别把保证金当成唯一成本</b>——算账要算全链路。
+  </div>
+</section>
+
+<!-- 8 COMPLIANCE -->
+<section id="compliance">
+  <div class="sec-h"><div class="sec-no">08</div><div><h2>合规红线：2026 已生效，踩了就下架</h2><div class="desc">这一章决定你能不能安稳卖到欧盟</div></div></div>
+
+  <div class="note danger"><div class="ttl">✕ GPSR 欧盟责任人（欧代）——已强制</div>
+    所有销往欧盟的商品必须有<b>真实有效的欧代信息</b>：需提交完整的签章协议及有效期证明，协议主体与制造商一致，审核通过后<b>绑定到对应商品</b>，并把欧代信息<b>印在商品实物标签/外包装/随附文件</b>上。未绑定将被欧盟屏蔽。警惕「假欧代」。
+  </div>
+
+  <div class="scroll-x"><table class="tbl">
+    <tr><th>PPWR 欧盟包装法（2026-08-12 已生效）</th><th>速卖通要求</th></tr>
+    <tr><td>覆盖范围</td><td>只要带包装销往欧盟，你就是「生产者」，须在<b>每个首次销售国</b>分别完成包装 EPR 注册，<b>一证不通用</b></td></tr>
+    <tr><td>涉及 10 国</td><td>法国、西班牙、德国、荷兰、意大利、瑞典、波兰、比利时、爱尔兰、奥地利</td></tr>
+    <tr><td><b>不支持代扣代缴（5国）</b></td><td><b>比利时、德国、瑞典、荷兰、爱尔兰</b>：必须自行注册、申报、缴费并上传有效资质，否则限制销售/下架</td></tr>
+    <tr><td>支持代扣代缴（5国）</td><td>西班牙、法国、意大利、奥地利、波兰：未提交资质的平台默认代扣，但<b>仍需先有注册号</b>，代扣≠免注册</td></tr>
+    <tr><td>办理周期</td><td>各国注册审核约 1 周–3 个月，高峰期顺延——务必提前办</td></tr>
+    <tr><td>上传路径</td><td>商家后台 → 账号及认证 → 我的信息 → 欧洲环保费注册号申报（主体须与店铺一致）</td></tr>
+  </table></div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h4><span class="tag t-y">产品认证</span>按品类提前备</h4>
+      <p>3C/灯具：欧盟 <b>CE</b>、<b>RoHS</b>；美国 <b>FCC</b>；玩具 <b>EN71</b>；儿童用品 <b>CPC</b>；化妆品 <b>FDA</b> 注册 / CPNP；食品、户外储能需对应准入文件。<b>无资质不可上架对应商品</b>。</p>
+    </div>
+    <div class="card"><h4><span class="tag t-r">侵权</span>最致命的封店项</h4>
+      <p>品牌仿品、盗用图片、专利外观——侵权直接封店。选品避开强品牌/logo/图案；素材自己用 AI 生成或取得授权；代理品牌要有<b>完整不中断的授权链</b>。</p>
+    </div>
+  </div>
+
+  <div class="note warn"><div class="ttl">▲ 合规动作清单</div>
+    <ul><li>卖欧盟先办<b>欧代 + 包装 EPR</b>（逐国），拿到注册号再上架对应国家</li>
+    <li>欧代/制造商信息<b>印上实物标签</b>，与后台提交一致</li>
+    <li>高风险类目先做认证，别等货到海关被扣</li>
+    <li>用 AI 生成的文案/图片也要过一遍文化禁忌与用词审核</li></ul>
+  </div>
+</section>
+
+<!-- 9 CHECKLIST -->
+<section id="checklist">
+  <div class="sec-h"><div class="sec-no">09</div><div><h2>每日 SOP + 可勾选清单</h2><div class="desc">点一下打勾，进度自动保存在本机</div></div></div>
+
+  <h3 style="margin-top:8px">每天 30 分钟固定动作</h3>
+  <div class="grid g3">
+    <div class="card"><h4><span class="tag t-b">早 10 分钟</span>看数据</h4><p>看昨日：点击率、转化率、退款率、库存；回复高意向询盘（AI 已初筛）。</p></div>
+    <div class="card"><h4><span class="tag t-o">中 10 分钟</span>做内容</h4><p>AI 批量生成 1–2 条短视频/主图变体；上新 2–5 款；优化 1 个老品标题。</p></div>
+    <div class="card"><h4><span class="tag t-g">晚 10 分钟</span>跑对账</h4><p>检查待发货订单、推单、物流异常；让 AI 生成当日小结，记录要改进的点。</p></div>
+  </div>
+
+  <h3>开店前检查清单</h3>
+  <div class="checks" id="ck1">
+    <label class="chk"><input type="checkbox">营业执照有效，经营范围含 <b>互联网销售 / 货物进出口</b></label>
+    <label class="chk"><input type="checkbox">法人身份证有效期剩余 <b>≥3 个月</b>，执照无经营异常</label>
+    <label class="chk"><input type="checkbox">全新未注册过的邮箱 + 本人实名手机号</label>
+    <label class="chk"><input type="checkbox">企业/法人实名支付宝已备好</label>
+    <label class="chk"><input type="checkbox">模式与主营类目已确定，保证金预算已备</label>
+  </div>
+
+  <h3>选品 & 上架检查清单</h3>
+  <div class="checks" id="ck2">
+    <label class="chk"><input type="checkbox">利润达标：售价 ≈ 进价 × <b>2.5–3.5</b></label>
+    <label class="chk"><input type="checkbox">轻小件优先（<b>100g 内</b>），避开大件/易碎/液体/带电</label>
+    <label class="chk"><input type="checkbox">问过厂家三件事：代发 / 电子面单 / 库存同步</label>
+    <label class="chk"><input type="checkbox">已拿样测试质量、包装、发货时效</label>
+    <label class="chk"><input type="checkbox">主图去水印、删供应商联系方式、已做差异化</label>
+    <label class="chk"><input type="checkbox">运费模板按国家分开设置，售后政策写清</label>
+  </div>
+
+  <h3>合规检查清单（卖欧盟必过）</h3>
+  <div class="checks" id="ck3">
+    <label class="chk"><input type="checkbox"><b>欧代协议</b>真实有效，已绑定对应商品</label>
+    <label class="chk"><input type="checkbox">欧代/制造商信息已<b>印在实物标签</b></label>
+    <label class="chk"><input type="checkbox">目的国<b>包装 EPR 注册号</b>已取得并上传后台</label>
+    <label class="chk"><input type="checkbox">高风险类目认证齐全（CE/FCC/CPC 等）</label>
+    <label class="chk"><input type="checkbox">商品/logo/图片无侵权，AI 素材已过文化禁忌审核</label>
+  </div>
+</section>
+
+<!-- 10 RESOURCES -->
+<section id="resources">
+  <div class="sec-h"><div class="sec-no">10</div><div><h2>官方入口与信息来源</h2><div class="desc">规则会变，动手前以官方后台为准</div></div></div>
+
+  <div class="grid g3">
+    <div class="card"><h4><span class="tag t-o">开店</span>速卖通</h4><p>卖家中心 / 招商入驻页：<a href="https://seller.aliexpress.com" target="_blank">seller.aliexpress.com</a><br>规则中心：<a href="https://rule.aliexpress.com" target="_blank">rule.aliexpress.com</a></p></div>
+    <div class="card"><h4><span class="tag t-b">货源</span>1688</h4><p>跨境专供 / 一件代发：<a href="https://www.1688.com" target="_blank">1688.com</a>（顶部导航「一件代发」→ 跨境专供）</p></div>
+    <div class="card"><h4><span class="tag t-p">B2B</span>阿里国际站</h4><p>商家后台：<a href="https://seller.alibaba.com" target="_blank">seller.alibaba.com</a>（AI 生意助手）</p></div>
+  </div>
+
+  <div class="note info"><div class="ttl">◆ 主要信息来源</div>
+    <div class="src-list">
+      <a href="https://rule.aliexpress.com/rule-channels/36963666/270577436" target="_blank">· 速卖通规则中心：欧盟包装法规管控公告（EPR 代扣代缴国家）</a>
+      <a href="https://www.sellfox.com/blog/article/691" target="_blank">· 店小秘：2026 速卖通卖家注册详解（保证金/佣金/FAQ）</a>
+      <a href="https://www.sellfox.com/blog/content/105" target="_blank">· 赛狐 ERP：2026 速卖通入场条件与开店避坑</a>
+      <a href="https://wiki.1688.com/zh/WKfzu731fa58g0" target="_blank">· 1688 百科：零成本开店一件代发选品与推单实操</a>
+      <a href="https://wiki.1688.com/zh/WKfthuteq9l5hc" target="_blank">· 1688 买家百科：一件代发优先选三类商家</a>
+      <a href="https://seller.alibaba.com/tw/solutionblogs/ai-agent-是什麼ai-agent-能替中小企業帶來哪些效益-px002djrz" target="_blank">· 阿里国际站：AI 生意助手四大 Agent 官方说明</a>
+      <a href="https://supplier.alibaba.com/trade/overseas/PX002DAX3.htm" target="_blank">· 阿里国际站：智能发品 60 秒/动态标题 +11% 数据</a>
+      <a href="https://www.chwang.com/ask/208202472121" target="_blank">· 出海网：跨境电商 13 大 AI 落地场景与工具</a>
+      <a href="https://m.chwe.cn/article/uNmXlqzAPVs" target="_blank">· CHWE：2026 跨境常用 AI 工具汇总</a>
+      <a href="https://wincomply.com/article/299" target="_blank">· 跨规盈：PPWR 包装法四平台合规对比</a>
+      <a href="https://mp.weixin.qq.com/s?__biz=MzkwODczMDE2Ng==&mid=2247485291&idx=1&sn=e5a588c851b450596613f797a35b8783" target="_blank">· 速卖通 2026 欧盟合规指引：GPSR 欧代提交要求</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p style="color:var(--sub)"><b style="color:#fff">跨境电商 AI 极速通关手册</b> · 以阿里巴巴生态为基座 · 适合零基础小白</p>
+  <p style="margin-top:8px">本手册信息核实截至 <b>2026 年 12 月</b>。平台费率、保证金、合规规则会动态调整，<b>实际以卖家后台和官方最新公告为准</b>。本手册不构成投资或经营收益承诺。</p>
+</div></footer>
+
+<button class="top-btn" id="topBtn" title="回到顶部">↑</button>
+
+<script>
+  // progress bar
+  var prog=document.getElementById('prog');
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+    topBtn.classList.toggle('show',window.scrollY>500);
+  });
+  topBtn.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+
+  // scrollspy
+  var links=document.querySelectorAll('.toc a');
+  var secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'))});
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY+120,idx=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)idx=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===idx)});
+  });
+
+  // copy buttons
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.onclick=function(){
+      var pre=b.closest('.promptbox').querySelector('pre').innerText;
+      navigator.clipboard.writeText(pre).then(function(){
+        var old=b.textContent;b.textContent='已复制 ✓';
+        setTimeout(function(){b.textContent=old},1500);
+      });
+    };
+  });
+
+  // checklist persistence
+  document.querySelectorAll('.checks').forEach(function(box){
+    var key='ck_'+box.id;
+    var saved=JSON.parse(localStorage.getItem(key)||'[]');
+    var inputs=box.querySelectorAll('input');
+    inputs.forEach(function(inp,i){inp.checked=!!saved[i]});
+    inputs.forEach(function(inp,i){
+      inp.addEventListener('change',function(){
+        var arr=[].map.call(inputs,function(x){return x.checked});
+        localStorage.setItem(key,JSON.stringify(arr));
+      });
+    });
+  });
+</script>
+</body>
+</html>
